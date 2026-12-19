@@ -4,7 +4,7 @@
 
     <!-- Accueil -->
     <string name="btn_demarrer">Iniciar la evaluación</string>
-    <string name="btn_dictionnaire">Diccionario</string>
+    <string name="btn_dictionnaire">Diccionario de comportamiento</string>
     <string name="btn_alimentation">Alimentación</string>
     <string name="btn_reprendre">Continuar el cuestionario</string>
 
@@ -24,7 +24,7 @@
     <!-- Résultat -->
     <string name="kicker_votre_bilan">Tu evaluación</string>
     <string name="titre_bilan_pour">Evaluación de</string>
-    <string name="kicker_lecture_principale">Lectura principal</string>
+    <string name="kicker_lecture_principale">Interpretación principal</string>
     <string name="label_priorite">Prioridad: </string>
     <string name="kicker_ressent">Lo que probablemente siente</string>
     <string name="kicker_coup_oeil">De un vistazo</string>
@@ -42,7 +42,7 @@
     <string name="subsection_a_observer">Qué observar</string>
     <string name="kicker_conseils">Consejos complementarios</string>
     <string name="kicker_demander_aide">Cuándo pedir ayuda</string>
-    <string name="texte_morsure_signale">Se ha señalado un arañazo o una mordedura: se recomienda el acompañamiento de un veterinario etólogo o de un especialista en comportamiento felino.</string>
+    <string name="texte_morsure_signale">Se reportó un arañazo o una mordedura: se recomienda el acompañamiento de un veterinario especialista en comportamiento o de un especialista en comportamiento felino.</string>
     <string name="kicker_important">Importante</string>
     <string name="texte_important_bilan">Esta evaluación es solo orientativa. No sustituye a un veterinario ni a un especialista en comportamiento felino.</string>
     <string name="kicker_aller_plus_loin">Para ir más lejos con</string>
@@ -58,9 +58,9 @@
     <string name="btn_recommencer">Empezar de nuevo</string>
 
     <!-- Alerte morsure -->
-    <string name="alerte_morsure_titre">ARAÑAZO / MORDEDURA SEÑALADOS</string>
+    <string name="alerte_morsure_titre">ARAÑAZO / MORDEDURA REPORTADOS</string>
     <string name="alerte_morsure_corps">%1$s ya ha arañado o mordido. Esta situación merece una atención especial.</string>
-    <string name="alerte_morsure_conseil">Se recomienda el acompañamiento de un veterinario etólogo o de un especialista en comportamiento felino.</string>
+    <string name="alerte_morsure_conseil">Se recomienda el acompañamiento de un veterinario especialista en comportamiento o de un especialista en comportamiento felino.</string>
 
     <!-- Profil de race -->
     <string name="kicker_profil_race">Perfil de raza</string>
@@ -151,11 +151,11 @@
     <string name="comp_oreilles_arriere_que_faire">Crear distancia de inmediato.</string>
     <string name="comp_oreilles_arriere_a_eviter">Seguir tocando o acercándose a un gato con las orejas hacia atrás.</string>
 
-    <string name="comp_ventre_expose_titre">Panza al aire</string>
+    <string name="comp_ventre_expose_titre">Vientre al aire</string>
     <string name="comp_ventre_expose_resume">Una señal de confianza, no necesariamente una invitación.</string>
-    <string name="comp_ventre_expose_explication">Mostrar la panza indica una confianza enorme, pero no siempre es una invitación a acariciarla. Muchos gatos arañan si se toca esta zona vulnerable.</string>
-    <string name="comp_ventre_expose_que_faire">Observar si el gato acepta de verdad las caricias en la panza antes de insistir.</string>
-    <string name="comp_ventre_expose_a_eviter">Acariciar automáticamente la panza de un gato que se da la vuelta.</string>
+    <string name="comp_ventre_expose_explication">Mostrar el vientre indica una confianza enorme, pero no siempre es una invitación a acariciarlo. Muchos gatos arañan si se toca esta zona vulnerable.</string>
+    <string name="comp_ventre_expose_que_faire">Observar si el gato acepta de verdad las caricias en el vientre antes de insistir.</string>
+    <string name="comp_ventre_expose_a_eviter">Acariciar automáticamente el vientre de un gato que se da la vuelta.</string>
 
     <string name="comp_petrir_titre">Amasar (hacer pan)</string>
     <string name="comp_petrir_resume">Un comportamiento de bienestar heredado de la etapa de lactancia.</string>
@@ -179,7 +179,7 @@
     <string name="comp_griffage_resume">Una necesidad vital de marcaje y de cuidado de las uñas.</string>
     <string name="comp_griffage_explication">El gato araña para marcar su territorio (feromonas de las almohadillas), estirarse y cuidar sus uñas. Es una necesidad fundamental.</string>
     <string name="comp_griffage_que_faire">Ofrecer rascadores variados en los lugares adecuados (cerca de las zonas de descanso).</string>
-    <string name="comp_griffage_a_eviter">Castigar el arañado: no elimina la necesidad y el gato buscará otras superficies.</string>
+    <string name="comp_griffage_a_eviter">Castigar por arañar: no elimina la necesidad y el gato buscará otras superficies.</string>
 
     <string name="comp_marquage_urinaire_titre">Marcaje con orina (spray)</string>
     <string name="comp_marquage_urinaire_resume">Una comunicación territorial, a menudo relacionada con el estrés.</string>
@@ -199,16 +199,16 @@
     <string name="comp_destruction_que_faire">Enriquecer el entorno: juguetes que se van rotando, ventanas accesibles, escondites.</string>
     <string name="comp_destruction_a_eviter">Castigar después de los hechos: el gato no relaciona el castigo con lo que hizo antes.</string>
 
-    <string name="comp_vocalisation_titre">Maullidos excesivos</string>
+    <string name="comp_vocalisation_titre">Vocalizaciones excesivas</string>
     <string name="comp_vocalisation_resume">Varias causas posibles según el contexto.</string>
-    <string name="comp_vocalisation_explication">Los maullidos excesivos pueden indicar hambre, aburrimiento, una petición de atención, dolor o, en un gato mayor, el inicio de un deterioro cognitivo. Los siameses y las razas orientales son más habladores por naturaleza.</string>
-    <string name="comp_vocalisation_que_faire">Consultar a un veterinario si los maullidos son nuevos, o si son nocturnos e intensos.</string>
-    <string name="comp_vocalisation_a_eviter">Responder siempre a las peticiones con maullidos: refuerza el comportamiento.</string>
+    <string name="comp_vocalisation_explication">Las vocalizaciones excesivas pueden indicar hambre, aburrimiento, una petición de atención, dolor o, en un gato mayor, el inicio de un deterioro cognitivo. Los siameses y las razas orientales son más habladores por naturaleza.</string>
+    <string name="comp_vocalisation_que_faire">Consultar a un veterinario si las vocalizaciones son nuevas, o si son nocturnas e intensas.</string>
+    <string name="comp_vocalisation_a_eviter">Responder siempre a las peticiones vocales: refuerza el comportamiento.</string>
 
     <string name="comp_coup_de_chaleur_titre">Golpe de calor</string>
     <string name="comp_coup_de_chaleur_resume">Una urgencia veterinaria menos visible en el gato que en el perro.</string>
     <string name="comp_coup_de_chaleur_explication">El gato regula muy mal su temperatura: apenas suda y jadea mucho menos que el perro. Por eso, un gato que respira con la boca abierta nunca es algo banal: a menudo ya es una señal de angustia avanzada. Con mucho calor, en un viaje largo o en un espacio cerrado sin ventilación, su temperatura puede subir peligrosamente sin que las señales sean muy visibles al principio. Las razas braquicéfalas (persa, exótico de pelo corto...), los gatos mayores, con sobrepeso o encerrados en un lugar caluroso tienen un riesgo especial. Las señales de alerta incluyen una respiración rápida o con la boca abierta, postración, vómitos, salivación excesiva o desmayo.</string>
-    <string name="comp_coup_de_chaleur_que_faire">Lleva de inmediato al gato a un lugar fresco y ventilado, mójale el cuerpo y las patas con agua tibia (nunca helada), ofrécele agua sin obligarlo y contacta con un veterinario de urgencia aunque parezca mejorar.</string>
+    <string name="comp_coup_de_chaleur_que_faire">Lleva de inmediato al gato a un lugar fresco y ventilado, mójale el cuerpo y las patas con agua tibia (nunca helada), ofrécele agua sin obligarlo y comunícate con un veterinario de urgencia aunque parezca mejorar.</string>
     <string name="comp_coup_de_chaleur_a_eviter">Usar agua helada o bolsas de hielo directamente sobre la piel, obligar al gato a beber de golpe o esperar a ver si se le pasa antes de llamar al veterinario: en el gato, las señales visibles suelen aparecer tarde.</string>
 
     <!-- Fiches alimentation — Titres et résumés -->
@@ -218,7 +218,7 @@
 
     <string name="alim_dangereux2_titre">Plantas tóxicas para el gato</string>
     <string name="alim_dangereux2_resume">Algunas plantas comunes son peligrosas.</string>
-    <string name="alim_dangereux2_contenu">El lirio (muy tóxico, puede provocar insuficiencia renal), el filodendro, el potus, la azalea y el lirio de los valles están entre las plantas más peligrosas. Si tu gato ha mordisqueado una planta desconocida y presenta síntomas, acude de urgencia al veterinario.</string>
+    <string name="alim_dangereux2_contenu">El lirio (muy tóxico, puede provocar insuficiencia renal), el filodendro, el potus, la azalea y el lirio de los valles están entre las plantas más peligrosas. Si tu gato ha mordisqueado una planta desconocida y presenta síntomas, busca atención veterinaria de urgencia.</string>
 
     <string name="alim_dangereux3_titre">¿Por qué evitar los huesos para gatos?</string>
     <string name="alim_dangereux3_resume">Los huesos cocidos pueden ser peligrosos.</string>
@@ -226,7 +226,7 @@
 
     <string name="alim_autorises1_titre">¿Puede el gato comer verduras?</string>
     <string name="alim_autorises1_resume">Con moderación y según la verdura.</string>
-    <string name="alim_autorises1_contenu">Algunas verduras cocidas, como la zanahoria o el calabacín, pueden tolerarse en pequeña cantidad. La alimentación del gato debe seguir siendo mayoritariamente cárnica: es un carnívoro estricto y no puede sintetizar ciertos aminoácidos esenciales, como la taurina.</string>
+    <string name="alim_autorises1_contenu">Algunas verduras cocidas, como la zanahoria o el zucchini, pueden tolerarse en pequeña cantidad. La alimentación del gato debe seguir siendo mayoritariamente cárnica: es un carnívoro estricto y no puede sintetizar ciertos aminoácidos esenciales, como la taurina.</string>
 
     <string name="alim_autorises2_titre">Premios para gatos: ¿útiles o arriesgados?</string>
     <string name="alim_autorises2_resume">Útiles como refuerzo positivo, con moderación.</string>

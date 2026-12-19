@@ -230,18 +230,14 @@ fun ComprendreMonchatApp() {
     }
 
     fun envoyerFeedbackEmail(categorie: String, ecran: String, message: String, version: String) {
-        val sujet = "[Comprendre mon chat] $categorie — $ecran"
-        val corps = """
-Catégorie : $categorie
-Écran concerné : $ecran
-Version appli : $version
-
-Message :
-$message
-
----
-Envoyé depuis l'application Comprendre mon chat
-        """.trimIndent()
+        val nomAppli = tr("Comprendre mon chat", "Understanding My Cat", "Meine Katze verstehen", "Comprender a mi gato")
+        val sujet = "[$nomAppli] $categorie — $ecran"
+        val corps = tr(
+            "Catégorie : $categorie\nÉcran concerné : $ecran\nVersion appli : $version\n\nMessage :\n$message\n\n---\nEnvoyé depuis l'application $nomAppli",
+            "Category: $categorie\nAffected screen: $ecran\nApp version: $version\n\nMessage:\n$message\n\n---\nSent from the $nomAppli app",
+            "Kategorie: $categorie\nBetroffener Bildschirm: $ecran\nApp-Version: $version\n\nNachricht:\n$message\n\n---\nGesendet aus der App $nomAppli",
+            "Categoría: $categorie\nPantalla afectada: $ecran\nVersión de la aplicación: $version\n\nMensaje:\n$message\n\n---\nEnviado desde la aplicación $nomAppli"
+        )
 
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:")
@@ -600,7 +596,7 @@ Envoyé depuis l'application Comprendre mon chat
                         HistoriqueComparableScreen(
                             modifier = Modifier.padding(padding),
                             bilans = bilans,
-                            nomAnimal = bilans.firstOrNull()?.nomChien,
+                            nomAnimal = bilans.firstOrNull()?.nomAfficheHistorique(),
                             onOuvrirBilan = { bilanId -> screen = AppScreen.HistoriqueDetail(bilanId) },
                             onSupprimerBilan = { bilanId ->
                                 scope.launch { HistoriqueManager.supprimerBilan(context, bilanId) }
@@ -627,7 +623,7 @@ Envoyé depuis l'application Comprendre mon chat
                         HistoriqueComparableScreen(
                             modifier = Modifier.padding(padding),
                             bilans = bilansAnimal,
-                            nomAnimal = bilansAnimal.first().nomChien,
+                            nomAnimal = bilansAnimal.first().nomAfficheHistorique(),
                             onOuvrirBilan = { bilanId -> screen = AppScreen.HistoriqueDetail(bilanId) },
                             onSupprimerBilan = { bilanId ->
                                 scope.launch { HistoriqueManager.supprimerBilan(context, bilanId) }
@@ -747,8 +743,8 @@ fun construireTextePartageBilan(nomChat: String, analyse: ResultatAnalyse): Stri
     val securiteLabel = tr("Sécurité émotionnelle", "Emotional security", "Emotionale Sicherheit", "Seguridad emocional")
     val lienLabel = tr("Lien humain", "Human bond", "Bindung zum Menschen", "Vínculo con el humano")
     val instinctsLabel = tr("Instincts", "Instincts", "Instinkte", "Instintos")
-    val cohabLabel = tr("Cohabitation", "Cohabitation", "Zusammenleben", "Convivencia")
-    val avertissement = tr("⚠️ Bilan indicatif", "⚠️ Indicative assessment", "⚠️ Unverbindliche Einschätzung", "⚠️ Evaluación orientativa")
+    val cohabLabel = tr("Cohabitation", "Living together", "Zusammenleben", "Convivencia")
+    val avertissement = tr("⚠️ Bilan indicatif", "⚠️ Assessment — for guidance only", "⚠️ Einschätzung zur Orientierung", "⚠️ Evaluación orientativa")
     val sep = tr(" : ", ": ", ": ", ": ")
 
     return "$titrePartage\n\n$hypotheseLabel\n${analyse.hypothesePrincipale}\n\n$prioriteLabel\n${textePrioriteAction(analyse.prioriteAction)}\n\n${analyse.syntheseAvancee}\n\n$scoresLabel\n$securiteLabel$sep${QuestionnaireEngine.libelleNiveauAxe(analyse.niveauPeur)}\n$lienLabel$sep${QuestionnaireEngine.libelleNiveauAxe(analyse.niveauAttachement)}\n$instinctsLabel$sep${QuestionnaireEngine.libelleNiveauAxe(analyse.niveauImpulsivite)}\n$cohabLabel$sep${QuestionnaireEngine.libelleNiveauAxe(analyse.niveauReactivite)}\n\n$avertissement"

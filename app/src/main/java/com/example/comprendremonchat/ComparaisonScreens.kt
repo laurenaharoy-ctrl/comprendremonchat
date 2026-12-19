@@ -86,9 +86,9 @@ fun tendanceAxe(avant: Int, apres: Int): Tendance {
 }
 
 fun libelleTendance(tendance: Tendance): String = when (tendance) {
-    Tendance.AMELIORATION -> tr("En amélioration", "Improving", "Verbessert", "En mejora")
+    Tendance.AMELIORATION -> tr("En amélioration", "Improving", "Wird besser", "En mejora")
     Tendance.STABLE -> tr("Stable", "Stable", "Stabil", "Estable")
-    Tendance.A_SURVEILLER -> tr("À surveiller", "To watch", "Im Auge behalten", "A vigilar")
+    Tendance.A_SURVEILLER -> tr("À surveiller", "To watch", "Zu beobachten", "A vigilar")
 }
 
 data class EvolutionAxe(val label: String, val avant: Int, val apres: Int) {
@@ -100,7 +100,7 @@ fun evolutionsAxes(avant: BilanSauvegarde, apres: BilanSauvegarde): List<Evoluti
     EvolutionAxe(tr("Sécurité émotionnelle", "Emotional security", "Emotionale Sicherheit", "Seguridad emocional"), avant.peur, apres.peur),
     EvolutionAxe(tr("Lien humain", "Human bond", "Bindung zum Menschen", "Vínculo con el humano"), avant.attachement, apres.attachement),
     EvolutionAxe(tr("Instincts", "Instincts", "Instinkte", "Instintos"), avant.impulsivite, apres.impulsivite),
-    EvolutionAxe(tr("Cohabitation", "Cohabitation", "Zusammenleben", "Convivencia"), avant.reactivite, apres.reactivite)
+    EvolutionAxe(tr("Cohabitation", "Living together", "Zusammenleben", "Convivencia"), avant.reactivite, apres.reactivite)
 )
 
 fun texteEcart(ecart: Int): String = if (ecart > 0) "+$ecart" else "$ecart"
@@ -108,8 +108,8 @@ fun texteEcart(ecart: Int): String = if (ecart > 0) "+$ecart" else "$ecart"
 fun texteAvertissementComparaison(): String = tr(
     "Cette comparaison montre l'évolution des comportements observés par le propriétaire. Elle ne remplace pas l'avis d'un vétérinaire ou d'un comportementaliste.",
     "This comparison shows how the behaviors observed by the owner have changed. It does not replace the advice of a veterinarian or a behaviorist.",
-    "Dieser Vergleich zeigt die Entwicklung der vom Halter beobachteten Verhaltensweisen. Er ersetzt nicht den Rat eines Tierarztes oder Verhaltensberaters.",
-    "Esta comparación muestra la evolución de los comportamientos observados por el propietario. No sustituye la opinión de un veterinario o de un especialista en comportamiento."
+    "Dieser Vergleich zeigt die Entwicklung der vom Halter beobachteten Verhaltensweisen. Er ersetzt nicht den Rat eines Tierarztes oder einer Katzenverhaltensberaterin beziehungsweise eines Katzenverhaltensberaters.",
+    "Esta comparación muestra la evolución de los comportamientos observados por el propietario. No sustituye el consejo de un veterinario o de un especialista en comportamiento."
 )
 
 /** Phrase de résumé : combien d'axes en amélioration, stables, à surveiller. */
@@ -119,13 +119,13 @@ fun texteResumeComparaison(evolutions: List<EvolutionAxe>): String {
     val surveiller = evolutions.count { it.tendance == Tendance.A_SURVEILLER }
     return tr(
         "En résumé, sur les ${evolutions.size} axes : $amelio en amélioration, $stables stable${if (stables > 1) "s" else ""}, $surveiller à surveiller.",
-        "In short, across the ${evolutions.size} axes: $amelio improving, $stables stable, $surveiller to watch.",
-        "Kurz gesagt, von den ${evolutions.size} Achsen: $amelio verbessert, $stables stabil, $surveiller im Auge zu behalten.",
-        "En resumen, en los ${evolutions.size} ejes: $amelio en mejora, $stables estable${if (stables > 1) "s" else ""}, $surveiller a vigilar."
+        "In short, across the ${evolutions.size} dimensions: $amelio improving, $stables stable, $surveiller to watch.",
+        "Kurz gesagt, in den ${evolutions.size} Bereichen: $amelio mit Verbesserung, $stables stabil, $surveiller zu beobachten.",
+        "En resumen, en las ${evolutions.size} dimensiones: $amelio en mejora, $stables estable${if (stables == 1) "" else "s"}, $surveiller a vigilar."
     )
 }
 
-fun texteBilanDeReference(): String = tr("Bilan de référence", "Reference assessment", "Referenz-Einschätzung", "Evaluación de referencia")
+fun texteBilanDeReference(): String = tr("Bilan de référence", "Reference assessment", "Referenzeinschätzung", "Evaluación de referencia")
 
 @Composable
 private fun couleurTendance(tendance: Tendance): Color = when (tendance) {
@@ -243,7 +243,7 @@ fun HistoriqueComparableScreen(
                         }
                     } else {
                         Text(
-                            tr("Cochez deux bilans du même animal.", "Tick two assessments for the same animal.", "Wählen Sie zwei Einschätzungen desselben Tieres aus.", "Marca dos evaluaciones del mismo animal."),
+                            tr("Cochez deux bilans du même animal.", "Select two assessments for the same animal.", "Wählen Sie zwei Einschätzungen desselben Tieres aus.", "Marca dos evaluaciones del mismo animal."),
                             textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold
                         )
                         Spacer(modifier = Modifier.height(10.dp))
@@ -395,14 +395,14 @@ fun AnimauxHistoriqueScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(texteBilansDe(dernier.nomChien), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(texteBilansDe(dernier.nomAfficheHistorique()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 trList(
-                                    "$nb bilan${if (nb > 1) "s" else ""} · dernier le ${dernier.date}",
-                                    "$nb assessment${if (nb > 1) "s" else ""} · latest on ${dernier.date}",
-                                    "$nb Einschätzung${if (nb > 1) "en" else ""} · zuletzt am ${dernier.date}",
-                                    "$nb evaluaci${if (nb > 1) "ones" else "ón"} · la última el ${dernier.date}"
+                                    "$nb bilan${if (nb > 1) "s" else ""} · dernier le ${dernier.dateAffichee()}",
+                                    "$nb assessment${if (nb > 1) "s" else ""} · latest on ${dernier.dateAffichee()}",
+                                    "$nb Einschätzung${if (nb > 1) "en" else ""} · zuletzt am ${dernier.dateAffichee()}",
+                                    "$nb evaluaci${if (nb > 1) "ones" else "ón"} · la última el ${dernier.dateAffichee()}"
                                 ),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -447,13 +447,13 @@ fun BilanComparableItem(
     if (showConfirmReference) {
         AlertDialog(
             onDismissRequest = { showConfirmReference = false },
-            title = { Text(tr("Changer le bilan de référence ?", "Change the reference assessment?", "Referenz-Einschätzung ändern?", "¿Cambiar la evaluación de referencia?")) },
+            title = { Text(tr("Changer le bilan de référence ?", "Change the reference assessment?", "Referenzeinschätzung ändern?", "¿Cambiar la evaluación de referencia?")) },
             text = {
                 Text(tr(
-                    "Le bilan du ${bilan.date} deviendra le nouveau bilan de référence de ${bilan.nomChien}. Les prochaines comparaisons partiront de ce bilan.",
-                    "The assessment from ${bilan.date} will become ${bilan.nomChien}'s new reference. Future comparisons will start from this assessment.",
-                    "Die Einschätzung vom ${bilan.date} wird die neue Referenz von ${bilan.nomChien}. Künftige Vergleiche gehen von dieser Einschätzung aus.",
-                    "La evaluación del ${bilan.date} será la nueva referencia de ${bilan.nomChien}. Las próximas comparaciones partirán de esta evaluación."
+                    "Le bilan du ${bilan.dateAffichee()} deviendra le nouveau bilan de référence de ${bilan.nomAfficheHistorique()}. Les prochaines comparaisons partiront de ce bilan.",
+                    "The assessment from ${bilan.dateAffichee()} will become ${bilan.nomAfficheHistorique()}'s new reference. Future comparisons will start from this assessment.",
+                    "Die Einschätzung vom ${bilan.dateAffichee()} wird die neue Referenz von ${bilan.nomAfficheHistorique()}. Künftige Vergleiche gehen von dieser Einschätzung aus.",
+                    "La evaluación del ${bilan.dateAffichee()} será la nueva referencia de ${bilan.nomAfficheHistorique()}. Las próximas comparaciones partirán de esta evaluación."
                 ))
             },
             confirmButton = {
@@ -469,7 +469,7 @@ fun BilanComparableItem(
         AlertDialog(
             onDismissRequest = { showConfirm = false },
             title = { Text(tr("Supprimer ce bilan ?", "Delete this assessment?", "Diese Einschätzung löschen?", "¿Eliminar esta evaluación?")) },
-            text = { Text(tr("Le bilan de ${bilan.nomChien} du ${bilan.date} sera supprimé définitivement.", "The assessment for ${bilan.nomChien} on ${bilan.date} will be permanently deleted.", "Die Einschätzung von ${bilan.nomChien} vom ${bilan.date} wird endgültig gelöscht.", "La evaluación de ${bilan.nomChien} del ${bilan.date} se eliminará definitivamente.")) },
+            text = { Text(tr("Le bilan de ${bilan.nomAfficheHistorique()} du ${bilan.dateAffichee()} sera supprimé définitivement.", "The assessment for ${bilan.nomAfficheHistorique()} on ${bilan.dateAffichee()} will be permanently deleted.", "Die Einschätzung von ${bilan.nomAfficheHistorique()} vom ${bilan.dateAffichee()} wird endgültig gelöscht.", "La evaluación de ${bilan.nomAfficheHistorique()} del ${bilan.dateAffichee()} se eliminará definitivamente.")) },
             confirmButton = {
                 Button(onClick = { onSupprimer(); showConfirm = false },
                     colors = ButtonDefaults.buttonColors(containerColor = PremiumPalette.PrioriteUrgente)
@@ -513,9 +513,9 @@ fun BilanComparableItem(
                     Spacer(modifier = Modifier.width(4.dp))
                 }
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(bilan.nomChien, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(bilan.nomAfficheHistorique(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text(bilan.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (bilan.aDejaMordu) Icon(Icons.Rounded.Warning, contentDescription = null, tint = PremiumPalette.PrioriteUrgente, modifier = Modifier.size(18.dp))
@@ -544,7 +544,7 @@ fun BilanComparableItem(
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(if (isSystemInDarkTheme()) Color(0xFF342923) else Color(0xFFF0E5DC)).padding(horizontal = 10.dp, vertical = 5.dp)) {
-                    Text(bilan.profilType, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.profilTypeAffiche(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(couleurPriorite.copy(alpha = 0.12f)).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     Text(textePrioriteAction(priorite), style = MaterialTheme.typography.labelSmall, color = couleurPriorite, fontWeight = FontWeight.SemiBold)
@@ -578,7 +578,7 @@ fun ComparaisonBilansScreen(
             PremiumCard(centered = true) {
                 EditorialKicker(tr("Comparaison des bilans", "Assessment comparison", "Vergleich der Einschätzungen", "Comparación de evaluaciones"), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(apres.nomChien, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                Text(apres.nomAfficheHistorique(), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(14.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CarteDate(modifier = Modifier.weight(1f), titre = tr("Avant", "Before", "Vorher", "Antes"), bilan = avant)
@@ -587,7 +587,7 @@ fun ComparaisonBilansScreen(
             }
 
             PremiumCard {
-                EditorialKicker(tr("Évolution par axe", "Change by axis", "Entwicklung je Achse", "Evolución por eje"), centered = true)
+                EditorialKicker(tr("Évolution par axe", "Change by dimension", "Entwicklung je Bereich", "Evolución por dimensión"), centered = true)
                 Spacer(modifier = Modifier.height(14.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     evolutions.forEach { LigneEvolution(it) }
@@ -644,7 +644,7 @@ private fun CarteDate(modifier: Modifier = Modifier, titre: String, bilan: Bilan
     ) {
         Text(titre.uppercase(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = PremiumPalette.PrimarySoft)
         Spacer(modifier = Modifier.height(4.dp))
-        Text(bilan.date, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+        Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         if (bilan.estReference) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(texteBilanDeReference(), style = MaterialTheme.typography.labelSmall, color = PremiumPalette.PrioriteModere, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)

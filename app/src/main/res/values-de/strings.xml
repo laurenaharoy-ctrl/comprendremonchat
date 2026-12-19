@@ -26,7 +26,7 @@
     <string name="titre_bilan_pour">Einschätzung für</string>
     <string name="kicker_lecture_principale">Wichtigste Deutung</string>
     <string name="label_priorite">Priorität: </string>
-    <string name="kicker_ressent">Was bewegt</string>
+    <string name="kicker_ressent">Die Gefühlswelt von</string>
     <string name="kicker_coup_oeil">Auf einen Blick</string>
     <string name="kicker_facteurs">Erkannte Faktoren</string>
     <string name="subsection_aggrave">Was die Lage verschlimmern kann</string>
@@ -42,10 +42,10 @@
     <string name="subsection_a_observer">Zu beobachten</string>
     <string name="kicker_conseils">Weitere Tipps</string>
     <string name="kicker_demander_aide">Wann Sie Hilfe suchen sollten</string>
-    <string name="texte_morsure_signale">Es wurde ein Kratzer oder Biss gemeldet – eine Begleitung durch einen verhaltensmedizinisch ausgebildeten Tierarzt oder eine Fachperson für Katzenverhalten wird empfohlen.</string>
+    <string name="texte_morsure_signale">Es wurde ein Kratzer oder Biss gemeldet – eine Begleitung durch einen verhaltensmedizinisch ausgebildeten Tierarzt oder eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater wird empfohlen.</string>
     <string name="kicker_important">Wichtig</string>
-    <string name="texte_important_bilan">Diese Einschätzung ist nur ein Anhaltspunkt. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Katzenverhalten.</string>
-    <string name="kicker_aller_plus_loin">Weiterführendes für</string>
+    <string name="texte_important_bilan">Diese Einschätzung ist nur ein Anhaltspunkt. Sie ersetzt weder einen Tierarzt noch eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater.</string>
+    <string name="kicker_aller_plus_loin">Weiterführende Angebote für</string>
     <string name="label_fiches_comportementales">Infoblätter zum Verhalten</string>
     <string name="label_reperes_alimentation">Ernährung auf einen Blick</string>
     <string name="kicker_a_retenir">Das Wichtigste</string>
@@ -60,7 +60,7 @@
     <!-- Bite alert -->
     <string name="alerte_morsure_titre">KRATZER / BISS GEMELDET</string>
     <string name="alerte_morsure_corps">%1$s hat bereits gekratzt oder gebissen. Diese Situation verdient besondere Aufmerksamkeit.</string>
-    <string name="alerte_morsure_conseil">Eine Begleitung durch einen verhaltensmedizinisch ausgebildeten Tierarzt oder eine Fachperson für Katzenverhalten wird empfohlen.</string>
+    <string name="alerte_morsure_conseil">Eine Begleitung durch einen verhaltensmedizinisch ausgebildeten Tierarzt oder eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater wird empfohlen.</string>
 
     <!-- Breed profile -->
     <string name="kicker_profil_race">Rasseprofil</string>
@@ -73,7 +73,7 @@
     <string name="titre_dictionnaire">Anhaltspunkte, um die Körpersprache Ihrer Katze besser zu lesen</string>
     <string name="placeholder_recherche">Ein Infoblatt suchen …</string>
     <string name="aucune_fiche">Kein Infoblatt passt zu „%1$s“.</string>
-    <string name="texte_important_dictionnaire">Diese Infoblätter bieten Orientierungshilfen, um das Verhalten von Katzen zu deuten. Sie ersetzen nicht den Rat einer Fachperson.</string>
+    <string name="texte_important_dictionnaire">Diese Infoblätter bieten Orientierungshilfen, um das Verhalten von Katzen zu deuten. Sie ersetzen nicht den Rat einer Katzenverhaltensberaterin oder eines Katzenverhaltensberaters.</string>
     <string name="kicker_fiche_comportementale">Infoblatt zum Verhalten</string>
     <string name="kicker_explication">Erklärung</string>
     <string name="kicker_que_faire">Was tun</string>
@@ -171,8 +171,8 @@
 
     <string name="comp_chatter_titre">Keckern (Zähneklappern)</string>
     <string name="comp_chatter_resume">Eine Reaktion auf eine unerreichbare Beute.</string>
-    <string name="comp_chatter_explication">Dieses schnelle Geräusch entsteht, wenn die Katze einen Vogel oder eine Beute beobachtet, die sie nicht fangen kann. Ausdruck von Frust und aktiviertem Jagdtrieb.</string>
-    <string name="comp_chatter_que_faire">Eine Spieleinheit mit der Federangel anbieten, damit sie diesen Instinkt ausleben kann.</string>
+    <string name="comp_chatter_explication">Dieses schnelle Geräusch entsteht, wenn die Katze einen Vogel oder eine Beute beobachtet, die sie nicht fangen kann. Ausdruck von Frustration und aktiviertem Jagdtrieb.</string>
+    <string name="comp_chatter_que_faire">Eine Spieleinheit mit der Federangel anbieten, damit sie diesem Instinkt nachgehen kann.</string>
     <string name="comp_chatter_a_eviter">Sich Sorgen machen – das ist ein normales Verhalten.</string>
 
     <string name="comp_griffage_titre">Kratzen an Flächen</string>
@@ -183,7 +183,7 @@
 
     <string name="comp_marquage_urinaire_titre">Harnmarkieren (Spritzen)</string>
     <string name="comp_marquage_urinaire_resume">Eine Reviermitteilung, oft stressbedingt.</string>
-    <string name="comp_marquage_urinaire_explication">Die Katze uriniert im Stehen rückwärts, mit zitterndem Schwanz. Dieses Markieren unterscheidet sich vom normalen Harnabsatz. Bei einer kastrierten Katze deutet es oft auf Revierstress hin.</string>
+    <string name="comp_marquage_urinaire_explication">Die Katze spritzt im Stehen Urin nach hinten, mit zitterndem Schwanz. Dieses Markieren unterscheidet sich vom normalen Harnabsatz. Bei einer kastrierten Katze deutet es oft auf Revierstress hin.</string>
     <string name="comp_marquage_urinaire_que_faire">Die Stressquelle erkennen und verringern (sichtbare fremde Katze draußen, Konflikt mit einem Mitbewohner).</string>
     <string name="comp_marquage_urinaire_a_eviter">Die Katze bestrafen – das verstärkt den Stress und damit das Markieren.</string>
 
@@ -199,15 +199,15 @@
     <string name="comp_destruction_que_faire">Die Umgebung abwechslungsreicher gestalten: wechselndes Spielzeug, zugängliche Fenster, Verstecke.</string>
     <string name="comp_destruction_a_eviter">Im Nachhinein bestrafen – die Katze verbindet die Strafe nicht mit ihrem früheren Verhalten.</string>
 
-    <string name="comp_vocalisation_titre">Übermäßiges Miauen</string>
+    <string name="comp_vocalisation_titre">Übermäßige Vokalisationen</string>
     <string name="comp_vocalisation_resume">Je nach Kontext mehrere mögliche Ursachen.</string>
-    <string name="comp_vocalisation_explication">Übermäßiges Miauen kann Hunger, Langeweile, den Wunsch nach Aufmerksamkeit, Schmerzen oder bei älteren Katzen ein beginnendes kognitives Syndrom anzeigen. Siam- und orientalische Rassen sind von Natur aus gesprächiger.</string>
-    <string name="comp_vocalisation_que_faire">Einen Tierarzt aufsuchen, wenn das Miauen neu ist oder nachts und intensiv auftritt.</string>
+    <string name="comp_vocalisation_explication">Übermäßige Vokalisationen können Hunger, Langeweile, den Wunsch nach Aufmerksamkeit, Schmerzen oder bei älteren Katzen ein beginnendes kognitives Syndrom anzeigen. Siamkatzen und orientalische Rassen sind von Natur aus gesprächiger.</string>
+    <string name="comp_vocalisation_que_faire">Einen Tierarzt aufsuchen, wenn die Vokalisationen neu sind oder nachts und intensiv auftreten.</string>
     <string name="comp_vocalisation_a_eviter">Jedes Mal auf lautstarke Forderungen eingehen – das verstärkt das Verhalten.</string>
 
     <string name="comp_coup_de_chaleur_titre">Hitzschlag</string>
     <string name="comp_coup_de_chaleur_resume">Ein tierärztlicher Notfall, der bei Katzen weniger sichtbar ist als bei Hunden.</string>
-    <string name="comp_coup_de_chaleur_explication">Katzen regulieren ihre Temperatur sehr schlecht: Sie schwitzen kaum und hecheln viel weniger als Hunde. Eine Katze, die mit offenem Maul atmet, ist daher nie harmlos – oft ist das bereits ein Zeichen fortgeschrittener Not. Bei großer Hitze, auf längeren Fahrten oder in einem engen, schlecht belüfteten Raum kann die Körpertemperatur gefährlich steigen, ohne dass frühe Anzeichen deutlich sichtbar sind. Kurzköpfige Rassen (Perser, Exotic Shorthair …), ältere, übergewichtige oder in einem heißen Raum eingesperrte Katzen sind besonders gefährdet. Warnzeichen sind schnelles Atmen oder Atmen mit offenem Maul, Teilnahmslosigkeit, Erbrechen, übermäßiges Speicheln oder ein Zusammenbruch.</string>
+    <string name="comp_coup_de_chaleur_explication">Katzen regulieren ihre Temperatur sehr schlecht: Sie schwitzen kaum und hecheln viel weniger als Hunde. Eine Katze, die mit offenem Maul atmet, ist daher nie harmlos – oft ist das bereits ein Zeichen fortgeschrittener Not. Bei großer Hitze, auf längeren Fahrten oder in einem engen, schlecht belüfteten Raum kann die Körpertemperatur gefährlich steigen, ohne dass frühe Anzeichen deutlich sichtbar sind. Kurzköpfige Rassen (Perserkatze, Exotic Shorthair …), ältere, übergewichtige oder in einem heißen Raum eingesperrte Katzen sind besonders gefährdet. Warnzeichen sind schnelles Atmen oder Atmen mit offenem Maul, Teilnahmslosigkeit, Erbrechen, übermäßiges Speicheln oder ein Zusammenbruch.</string>
     <string name="comp_coup_de_chaleur_que_faire">Bringen Sie die Katze sofort an einen kühlen, gut belüfteten Ort, befeuchten Sie Körper und Pfoten mit lauwarmem (niemals eiskaltem) Wasser, bieten Sie Wasser an, ohne zu zwingen, und kontaktieren Sie umgehend einen Tierarzt, auch wenn es ihr besser zu gehen scheint.</string>
     <string name="comp_coup_de_chaleur_a_eviter">Eiskaltes Wasser oder Eisbeutel direkt auf der Haut verwenden, die Katze zwingen, auf einmal viel zu trinken, oder abwarten, ob es vorbeigeht, bevor man einen Tierarzt ruft – bei Katzen zeigen sich die Anzeichen oft spät.</string>
 

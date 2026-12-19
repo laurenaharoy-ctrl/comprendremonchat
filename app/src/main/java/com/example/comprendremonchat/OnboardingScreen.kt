@@ -125,13 +125,13 @@ fun onboardingSlides(): List<OnboardingSlide> = trList(
         OnboardingSlide(
             kicker = "How it works",
             titre = "",
-            description = "In just a few minutes, you explore the four axes that shape your cat's everyday behavior.",
+            description = "In just a few minutes, you explore the four dimensions that shape your cat's everyday behavior.",
             illustrationType = IllustrationType.QUATRE_AXES,
             features = listOf(
                 Icons.Rounded.Psychology to "Emotional security",
                 Icons.Rounded.Favorite to "Human bond",
                 Icons.Rounded.Spa to "Expression of instincts",
-                Icons.Rounded.Analytics to "Cohabitation"
+                Icons.Rounded.Analytics to "Living together"
             )
         ),
         OnboardingSlide(
@@ -156,13 +156,13 @@ fun onboardingSlides(): List<OnboardingSlide> = trList(
         OnboardingSlide(
             kicker = "So funktioniert’s",
             titre = "",
-            description = "In wenigen Minuten erkunden Sie die vier Achsen, die das Verhalten Ihrer Katze im Alltag prägen.",
+            description = "In wenigen Minuten erkunden Sie die vier Bereiche, die das Verhalten Ihrer Katze im Alltag prägen.",
             illustrationType = IllustrationType.QUATRE_AXES,
             features = listOf(
                 Icons.Rounded.Psychology to "Emotionale Sicherheit",
                 Icons.Rounded.Favorite to "Bindung zum Menschen",
                 Icons.Rounded.Spa to "Ausdruck der Instinkte",
-                Icons.Rounded.Analytics to "Zusammenleben und Revier"
+                Icons.Rounded.Analytics to "Zusammenleben"
             )
         ),
         OnboardingSlide(
@@ -181,19 +181,19 @@ fun onboardingSlides(): List<OnboardingSlide> = trList(
         OnboardingSlide(
             kicker = "Te damos la bienvenida",
             titre = "Comprender a mi gato",
-            description = "Esta aplicación te ayuda a descifrar el comportamiento de tu gato y a obtener pistas concretas adaptadas a su perfil único.",
+            description = "Esta aplicación te ayuda a descifrar el comportamiento de tu gato y a obtener recomendaciones concretas adaptadas a su perfil único.",
             illustrationType = IllustrationType.CHAT_LOGO
         ),
         OnboardingSlide(
             kicker = "Cómo funciona",
             titre = "",
-            description = "En pocos minutos, exploras los cuatro ejes que dan forma al comportamiento de tu gato en el día a día.",
+            description = "En pocos minutos, exploras las cuatro dimensiones que dan forma al comportamiento de tu gato en el día a día.",
             illustrationType = IllustrationType.QUATRE_AXES,
             features = listOf(
                 Icons.Rounded.Psychology to "Seguridad emocional",
                 Icons.Rounded.Favorite to "Vínculo con el humano",
                 Icons.Rounded.Spa to "Expresión de los instintos",
-                Icons.Rounded.Analytics to "Convivencia y territorio"
+                Icons.Rounded.Analytics to "Convivencia"
             )
         ),
         OnboardingSlide(
@@ -266,7 +266,7 @@ fun OnboardingScreen(onTerminer: () -> Unit) {
                 val estDernierSlide = pagerState.currentPage == slides.lastIndex
                 PrimaryGlowButton(
                     text = if (estDernierSlide) {
-                        tr("Commencer", "Get started", "Los geht’s", "Empezar")
+                        tr("Commencer", "Get started", "Starten", "Empezar")
                     } else {
                         tr("Suivant", "Next", "Weiter", "Siguiente")
                     },
@@ -328,7 +328,7 @@ fun OnboardingSlideContent(slide: OnboardingSlide) {
         Spacer(modifier = Modifier.height(if (bienvenue) 28.dp else 16.dp))
 
         if (bienvenue) {
-            Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviourist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
+            Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviorist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

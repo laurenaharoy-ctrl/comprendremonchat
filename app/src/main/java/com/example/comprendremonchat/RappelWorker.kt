@@ -31,7 +31,7 @@ class RappelWorker(
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(tr("Il est temps de refaire le bilan !", "Time for a new assessment!", "Zeit für eine neue Einschätzung!", "¡Es hora de repetir la evaluación!"))
-            .setContentText(tr("$nomChat a peut-être évolué ce dernier mois. Faites un nouveau Bilan émotionnel.", "$nomChat may have changed over the past month. Why not do a new emotional assessment?", "Bei $nomChat kann sich im letzten Monat einiges verändert haben. Machen Sie eine neue emotionale Einschätzung.", "$nomChat puede haber cambiado este último mes. Haz una nueva evaluación emocional."))
+            .setContentText(tr("$nomChat a peut-être évolué ce dernier mois. Faites un nouveau Bilan émotionnel.", "$nomChat may have changed over the past month. Why not do a new emotional assessment?", if (nomChat == "Ihre Katze") "Bei Ihrer Katze kann sich im letzten Monat einiges verändert haben. Machen Sie eine neue emotionale Einschätzung." else "Bei $nomChat kann sich im letzten Monat einiges verändert haben. Machen Sie eine neue emotionale Einschätzung.", "$nomChat puede haber cambiado este último mes. Haz una nueva evaluación emocional."))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()

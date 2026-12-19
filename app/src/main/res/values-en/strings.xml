@@ -24,7 +24,7 @@
     <!-- Results -->
     <string name="kicker_votre_bilan">Your assessment</string>
     <string name="titre_bilan_pour">Assessment for</string>
-    <string name="kicker_lecture_principale">Main reading</string>
+    <string name="kicker_lecture_principale">Main interpretation</string>
     <string name="label_priorite">Priority: </string>
     <string name="kicker_ressent">How things probably feel for</string>
     <string name="kicker_coup_oeil">At a glance</string>
@@ -42,9 +42,9 @@
     <string name="subsection_a_observer">To observe</string>
     <string name="kicker_conseils">Additional advice</string>
     <string name="kicker_demander_aide">When to seek help</string>
-    <string name="texte_morsure_signale">A scratch or bite has been reported — support from a veterinary behaviorist or feline behavior consultant is recommended.</string>
+    <string name="texte_morsure_signale">A scratch or bite has been reported — support from a veterinarian specializing in behavior or a feline behavior consultant is recommended.</string>
     <string name="kicker_important">Important</string>
-    <string name="texte_important_bilan">This assessment is indicative only. It does not replace a veterinarian or feline behavior consultant.</string>
+    <string name="texte_important_bilan">This assessment is for guidance only. It does not replace a veterinarian or a feline behavior consultant.</string>
     <string name="kicker_aller_plus_loin">Going further with</string>
     <string name="label_fiches_comportementales">Behavior guides</string>
     <string name="label_reperes_alimentation">Nutrition guidelines</string>
@@ -60,7 +60,7 @@
     <!-- Bite alert -->
     <string name="alerte_morsure_titre">SCRATCH / BITE REPORTED</string>
     <string name="alerte_morsure_corps">There has already been a scratch or bite involving %1$s. This situation deserves special attention.</string>
-    <string name="alerte_morsure_conseil">Support from a veterinary behaviorist or feline behavior consultant is recommended.</string>
+    <string name="alerte_morsure_conseil">Support from a veterinarian specializing in behavior or a feline behavior consultant is recommended.</string>
 
     <!-- Breed profile -->
     <string name="kicker_profil_race">Breed profile</string>

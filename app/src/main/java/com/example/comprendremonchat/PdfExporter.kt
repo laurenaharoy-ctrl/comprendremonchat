@@ -56,7 +56,7 @@ object PdfExporter {
     fun exporterBilanPdf(context: Context, nomChat: String, analyse: ResultatAnalyse): File {
         val nom = nomChatAffiche(nomChat)
         val date = when (appLang()) {
-            AppLang.EN -> SimpleDateFormat("MMMM dd, yyyy", Locale.ENGLISH).format(Date())
+            AppLang.EN -> SimpleDateFormat("MMMM d, yyyy", Locale.ENGLISH).format(Date())
             AppLang.DE -> SimpleDateFormat("dd. MMMM yyyy", Locale.GERMAN).format(Date())
             AppLang.ES -> SimpleDateFormat("d 'de' MMMM 'de' yyyy", Locale("es")).format(Date())
             else -> SimpleDateFormat("dd MMMM yyyy", Locale.FRENCH).format(Date())
@@ -73,9 +73,7 @@ object PdfExporter {
         val document = PdfDocument()
         dessineTout(document, nom, date, analyse, couleurPriorite, libellePriorite, totalPages)
 
-        val nomFichierSafe = nom.lowercase(Locale.getDefault())
-            .replace("\\s+".toRegex(), "_")
-            .replace("[^a-z0-9_]+".toRegex(), "")
+        val nomFichierSafe = nomFichierSur(nom)
 
         val prefix = t("bilan", "assessment", "einschaetzung", "evaluacion")
         val file = File(context.cacheDir, "${prefix}_${nomFichierSafe.ifBlank { t("chat", "cat", "katze", "gato") }}.pdf")
@@ -259,7 +257,7 @@ object PdfExporter {
         pager.sectionTitle(t("En un coup d\u2019\u0153il", "At a glance", "Auf einen Blick", "De un vistazo"), keepWith = 200f)
 
         val gridItems = listOf(
-            t("Axe principal", "Main axis", "Hauptachse", "Eje principal") to libelleAxe(analyse.problemePrincipal),
+            t("Axe principal", "Main dimension", "Hauptbereich", "Dimensión principal") to libelleAxe(analyse.problemePrincipal),
             t("Situation", "Situation", "Situation", "Situación") to texteNiveauSituation(analyse.niveauSituation),
             t("Besoin principal", "Main need", "Hauptbedürfnis", "Necesidad principal") to besoinPrincipal(analyse.problemePrincipal, niveauAxePrincipal(analyse))
                 .removePrefix("Besoin principal : ")
@@ -279,7 +277,7 @@ object PdfExporter {
     // PAGE 2 — Profil & Analyse
     // ════════════════════════════════════════════════════════════
     private fun dessineProfil(pager: Pager, nom: String, analyse: ResultatAnalyse) {
-        pager.newPage(t("Profil de $nom", "$nom's profile", "Profil von $nom", "Perfil de $nom"))
+        pager.newPage(t("Profil de $nom", "$nom's profile", if (nom == "Ihre Katze") "Profil Ihrer Katze" else "Profil von $nom", "Perfil de $nom"))
 
         pager.sectionTitle(t("Les 4 dimensions", "The 4 dimensions", "Die 4 Dimensionen", "Las 4 dimensiones"))
 
@@ -287,7 +285,7 @@ object PdfExporter {
             Triple(t("Sécurité émotionnelle", "Emotional security", "Emotionale Sicherheit", "Seguridad emocional"), analyse.niveauPeur, analyse.peur),
             Triple(t("Lien humain", "Human bond", "Bindung zum Menschen", "Vínculo con el humano"), analyse.niveauAttachement, analyse.attachement),
             Triple(t("Instincts", "Instincts", "Instinkte", "Instintos"), analyse.niveauImpulsivite, analyse.impulsivite),
-            Triple(t("Cohabitation", "Cohabitation", "Zusammenleben", "Convivencia"), analyse.niveauReactivite, analyse.reactivite)
+            Triple(t("Cohabitation", "Living together", "Zusammenleben", "Convivencia"), analyse.niveauReactivite, analyse.reactivite)
         )
         axes.forEach { (label, niveau, score) ->
             pager.ensure(46f)
@@ -322,7 +320,7 @@ object PdfExporter {
     // PAGE 3 — Plan d'action
     // ════════════════════════════════════════════════════════════
     private fun dessinePlan(pager: Pager, nom: String, analyse: ResultatAnalyse) {
-        pager.suite(t("Plan d\u2019action pour $nom", "Action plan for $nom", "Aktionsplan für $nom", "Plan de acción para $nom"))
+        pager.suite(t("Plan d\u2019action pour $nom", "Action plan for $nom", if (nom == "Ihre Katze") "Aktionsplan für Ihre Katze" else "Aktionsplan für $nom", "Plan de acción para $nom"))
 
         val texte11 = makePaint(11f, COLOR_INK)
         pager.sectionTitle(
@@ -338,7 +336,7 @@ object PdfExporter {
         pager.groupe(t("\u00c0 observer", "To observe", "Zu beobachten", "Qué observar"), analyse.planAction.aObserver, spaceAfter = 18f)
 
         if (analyse.aDejaMordu) {
-            val morsuText = if (analyse.cibleAgressionAnimal) t("Une griffure ou morsure envers un autre animal a \u00e9t\u00e9 signal\u00e9e. Un accompagnement par un comportementaliste f\u00e9lin est recommand\u00e9 pour reprendre la cohabitation de fa\u00e7on progressive et s\u00e9curis\u00e9e.", "A scratch or bite toward another animal has been reported. Support from a feline behaviorist is recommended to rebuild cohabitation gradually and safely.", "Es wurde ein Kratzer oder Biss gegenüber einem anderen Tier gemeldet. Eine Begleitung durch eine Fachperson für Katzenverhalten wird empfohlen, um das Zusammenleben schrittweise und sicher neu aufzubauen.", "Se ha señalado un arañazo o una mordedura a otro animal. Se recomienda el acompañamiento de un especialista en comportamiento felino para retomar la convivencia de forma progresiva y segura.") else t("Une griffure ou morsure envers une personne a \u00e9t\u00e9 signal\u00e9e. Un accompagnement v\u00e9t\u00e9rinaire comportemental est recommand\u00e9 pour \u00e9valuer la situation.", "A scratch or bite toward a person has been reported. Support from a veterinary behaviorist is recommended to assess the situation.", "Es wurde ein Kratzer oder Biss gegenüber einem Menschen gemeldet. Eine verhaltensmedizinische tierärztliche Begleitung wird empfohlen, um die Situation zu beurteilen.", "Se ha señalado un arañazo o una mordedura a una persona. Se recomienda el acompañamiento de un veterinario especialista en comportamiento para valorar la situación.")
+            val morsuText = if (analyse.cibleAgressionAnimal) t("Une griffure ou morsure envers un autre animal a \u00e9t\u00e9 signal\u00e9e. Un accompagnement par un comportementaliste f\u00e9lin est recommand\u00e9 pour reprendre la cohabitation de fa\u00e7on progressive et s\u00e9curis\u00e9e.", "A scratch or bite toward another animal has been reported. Support from a feline behavior consultant is recommended to rebuild living together gradually and safely.", "Es wurde ein Kratzer oder Biss gegenüber einem anderen Tier gemeldet. Eine Begleitung durch eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater wird empfohlen, um das Zusammenleben schrittweise und sicher neu aufzubauen.", "Se reportó un arañazo o una mordedura a otro animal. Se recomienda el acompañamiento de un especialista en comportamiento felino para retomar la convivencia de forma progresiva y segura.") else t("Une griffure ou morsure envers une personne a \u00e9t\u00e9 signal\u00e9e. Un accompagnement v\u00e9t\u00e9rinaire comportemental est recommand\u00e9 pour \u00e9valuer la situation.", "A scratch or bite toward a person has been reported. Support from a veterinarian specializing in behavior is recommended to assess the situation.", "Es wurde ein Kratzer oder Biss gegenüber einem Menschen gemeldet. Eine verhaltensmedizinische tierärztliche Begleitung wird empfohlen, um die Situation zu beurteilen.", "Se reportó un arañazo o una mordedura a una persona. Se recomienda el acompañamiento de un veterinario especialista en comportamiento para valorar la situación.")
             pager.card(
                 morsuText, COLOR_MORSURE_BG, COLOR_MORSURE_TEXTE,
                 makePaint(11f, COLOR_MORSURE_TEXTE, bold = true), spaceAfter = 10f
@@ -355,7 +353,7 @@ object PdfExporter {
             AppLang.DE -> buildString {
                 append("$nom zeigt vor allem ein Profil „${analyse.profil.profilType}“.\n\n")
                 append("Situation: ${niveauRecap(analyse.niveauSituation)}.\n\n")
-                append("Hauptachse: ${libelleAxe(analyse.problemePrincipal)}.\n\n")
+                append("Hauptbereich: ${libelleAxe(analyse.problemePrincipal)}.\n\n")
                 append(besoinPrincipal(analyse.problemePrincipal, niveauAxePrincipal(analyse)))
             }
             AppLang.ES -> buildString {
@@ -367,7 +365,7 @@ object PdfExporter {
             AppLang.EN -> buildString {
                 append("$nom primarily presents a ${analyse.profil.profilType.lowercase(Locale.ENGLISH)} profile.\n\n")
                 append("Situation: ${niveauRecap(analyse.niveauSituation)}.\n\n")
-                append("Main axis: ${libelleAxe(analyse.problemePrincipal).lowercase(Locale.ENGLISH)}.\n\n")
+                append("Main dimension: ${libelleAxe(analyse.problemePrincipal).lowercase(Locale.ENGLISH)}.\n\n")
                 append(besoinPrincipal(analyse.problemePrincipal, niveauAxePrincipal(analyse)))
             }
             else -> buildString {
@@ -381,8 +379,8 @@ object PdfExporter {
 
         // Conclusion = même phrase que dans l'appli (inclut la mention « bilan indicatif »)
         val conclusion = tr("Chaque chat est unique. Ce bilan est indicatif : il donne des repères pour $nom, mais l'observation du quotidien reste essentielle. Il ne remplace ni un vétérinaire, ni un professionnel du comportement.",
-            "Every cat is unique. This assessment is indicative: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a behavior professional.",
-            "Jede Katze ist einzigartig. Diese Einschätzung ist nur ein Anhaltspunkt: Sie gibt Orientierung für $nom, doch die Beobachtung im Alltag bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Verhalten.",
+            "Every cat is unique. This assessment is for guidance only: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a feline behavior consultant.",
+            "Jede Katze ist einzigartig. Diese Einschätzung ist nur ein Anhaltspunkt: Sie gibt Orientierung für $nom, doch die Beobachtung im Alltag bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater.",
             "Cada gato es único. Esta evaluación es orientativa: ofrece pautas para $nom, pero la observación del día a día sigue siendo esencial. No sustituye a un veterinario ni a un especialista en comportamiento animal.")
         val conclusionPaint = makePaint(11f, COLOR_INK)
         val blocTotal = 48f + recapH + 32f + 48f + paragraphHeight(conclusion, conclusionPaint)
@@ -552,7 +550,7 @@ object PdfExporter {
     private fun dessineFooter(canvas: Canvas, pageNum: Int, totalPages: Int) {
         val footerY = PAGE_H - MARGIN - 14f
         drawLine(canvas, MARGIN, footerY - 10f, PAGE_W - MARGIN, footerY - 10f, COLOR_BORDER, 0.5f)
-        val footerText = t("${appName()}  \u2022  Bilan émotionnel indicatif", "${appName()}  \u2022  Indicative emotional assessment", "${appName()}  •  Unverbindliche emotionale Einschätzung", "${appName()}  •  Evaluación emocional orientativa")
+        val footerText = t("${appName()}  \u2022  Bilan émotionnel indicatif", "${appName()}  \u2022  Emotional assessment — for guidance only", "${appName()}  •  Emotionale Einschätzung zur Orientierung", "${appName()}  •  Evaluación emocional orientativa")
         canvas.drawText(footerText, MARGIN, footerY, makePaint(8f, COLOR_INK_SOFT))
         val pageLabel = t("Page $pageNum / $totalPages", "Page $pageNum / $totalPages", "Seite $pageNum / $totalPages", "Página $pageNum / $totalPages")
         val pagePaint = makePaint(8f, COLOR_INK_SOFT)
@@ -665,10 +663,10 @@ object PdfExporter {
     }
 
     private fun aideAEnvisager(analyse: ResultatAnalyse) = when {
-        analyse.aDejaMordu -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinary behaviorist", "Verhaltenstierarzt", "Veterinario etólogo")
-        analyse.prioriteAction == PrioriteAction.URGENTE -> t("Professionnel rapidement", "See a professional soon", "Zeitnah Fachperson hinzuziehen", "Profesional pronto")
-        analyse.prioriteAction == PrioriteAction.ELEVEE -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinary behaviorist", "Verhaltenstierarzt", "Veterinario etólogo")
-        analyse.niveauSituation == NiveauSituation.SENSIBLE -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinary behaviorist", "Verhaltenstierarzt", "Veterinario etólogo")
+        analyse.aDejaMordu -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinarian specializing in behavior", "Verhaltenstierarzt", "Veterinario especialista en comportamiento")
+        analyse.prioriteAction == PrioriteAction.URGENTE -> t("Professionnel rapidement", "See a professional soon", "Zeitnah eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater hinzuziehen", "Consultar pronto a un profesional")
+        analyse.prioriteAction == PrioriteAction.ELEVEE -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinarian specializing in behavior", "Verhaltenstierarzt", "Veterinario especialista en comportamiento")
+        analyse.niveauSituation == NiveauSituation.SENSIBLE -> t("V\u00e9t\u00e9rinaire comportemental", "Veterinarian specializing in behavior", "Verhaltenstierarzt", "Veterinario especialista en comportamiento")
         else -> t("V\u00e9t\u00e9rinaire si besoin", "Vet if needed", "Tierarzt bei Bedarf", "Veterinario si hace falta")
     }
 

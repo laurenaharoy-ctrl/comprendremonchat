@@ -132,7 +132,7 @@ fun categoriesSignalement(): List<CategorieSignalement> = trList(
         CategorieSignalement("autre", "Sonstiges", "Alles, was in keine der obigen Kategorien passt.", Icons.Rounded.MoreHoriz)
     ),
     listOf(
-        CategorieSignalement("bug", "Error / Problema técnico", "La aplicación se cierra, un botón no funciona, una pantalla se queda bloqueada…", Icons.Rounded.BugReport),
+        CategorieSignalement("bug", "Error / Problema técnico", "La aplicación se bloquea o se cierra inesperadamente, un botón no funciona, una pantalla se queda bloqueada…", Icons.Rounded.BugReport),
         CategorieSignalement("contenu", "Contenido incorrecto", "Una información parece errónea, un texto no se entiende…", Icons.Rounded.HelpOutline),
         CategorieSignalement("suggestion", "Sugerencia", "Una idea para mejorar la aplicación o añadir una función…", Icons.Rounded.Lightbulb),
         CategorieSignalement("autre", "Otro", "Todo lo que no encaja en las categorías anteriores.", Icons.Rounded.MoreHoriz)
@@ -158,6 +158,21 @@ fun ecransDisponibles(): List<String> = trList(
     )
 )
 
+/** Libellé traduit de l’écran d’origine, à partir de son identifiant interne. */
+fun libelleEcranFeedback(identifiant: String): String {
+    val ecrans = ecransDisponibles()
+    val index = when {
+        identifiant == "accueil" -> 0
+        identifiant == "questionnaire" -> 2
+        identifiant == "resultat" -> 3
+        identifiant.startsWith("dictionnaire") -> 4
+        identifiant == "alimentation" -> 5
+        identifiant == "historique" -> 6
+        else -> 7
+    }
+    return ecrans.getOrElse(index) { ecrans.last() }
+}
+
 @Composable
 fun FeedbackScreen(
     modifier: Modifier = Modifier,
@@ -169,7 +184,7 @@ fun FeedbackScreen(
     val ecrans = ecransDisponibles()
 
     var categorieSelectionnee by remember { mutableStateOf<CategorieSignalement?>(null) }
-    var ecranSelectionne by remember { mutableStateOf(ecranActuel.ifBlank { tr("Général / Autre", "General / Other", "Allgemein / Sonstiges", "General / Otro") }) }
+    var ecranSelectionne by remember { mutableStateOf(libelleEcranFeedback(ecranActuel)) }
     var message by remember { mutableStateOf("") }
     var envoye by remember { mutableStateOf(false) }
 
@@ -193,7 +208,7 @@ fun FeedbackScreen(
                     }
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        tr("Merci pour votre retour !", "Thank you for your feedback!", "Danke für Ihre Rückmeldung!", "¡Gracias por tu opinión!"),
+                        tr("Merci pour votre retour !", "Thank you for your feedback!", "Danke für Ihre Rückmeldung!", "¡Gracias por tu mensaje!"),
                         style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(10.dp))
@@ -209,12 +224,12 @@ fun FeedbackScreen(
                     EditorialKicker(tr("Signalement", "Report", "Meldung", "Reporte"), centered = true)
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        tr("Quelque chose ne va pas ?", "Something wrong?", "Stimmt etwas nicht?", "¿Algo no funciona?"),
+                        tr("Quelque chose ne va pas ?", "Something wrong?", "Stimmt etwas nicht?", "¿Algo no va bien?"),
                         style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        tr("Votre retour est précieux. Décrivez le problème ou la suggestion.", "Your feedback is valuable. Describe the issue or suggestion.", "Ihre Rückmeldung ist wertvoll. Beschreiben Sie das Problem oder Ihren Vorschlag.", "Tu opinión es valiosa. Describe el problema o la sugerencia."),
+                        tr("Votre retour est précieux. Décrivez le problème ou la suggestion.", "Your feedback is valuable. Describe the issue or suggestion.", "Ihre Rückmeldung ist wertvoll. Beschreiben Sie das Problem oder Ihren Vorschlag.", "Tus comentarios son valiosos. Describe el problema o la sugerencia."),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -257,7 +272,7 @@ fun FeedbackScreen(
                 }
 
                 PremiumCard {
-                    EditorialKicker(tr("Écran concerné", "Screen concerned", "Betroffener Bildschirm", "Pantalla afectada"))
+                    EditorialKicker(tr("Écran concerné", "Affected screen", "Betroffener Bildschirm", "Pantalla afectada"))
                     Spacer(modifier = Modifier.height(12.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ecrans.chunked(2).forEach { row ->
@@ -439,7 +454,7 @@ fun BilanHistoriqueItem(bilan: BilanSauvegarde, onOuvrir: () -> Unit, onSupprime
         AlertDialog(
             onDismissRequest = { showConfirm = false },
             title = { Text(tr("Supprimer ce bilan ?", "Delete this assessment?", "Diese Einschätzung löschen?", "¿Eliminar esta evaluación?")) },
-            text = { Text(tr("Le bilan de ${bilan.nomChien} du ${bilan.date} sera supprimé définitivement.", "The assessment for ${bilan.nomChien} on ${bilan.date} will be permanently deleted.", "Die Einschätzung von ${bilan.nomChien} vom ${bilan.date} wird endgültig gelöscht.", "La evaluación de ${bilan.nomChien} del ${bilan.date} se eliminará definitivamente.")) },
+            text = { Text(tr("Le bilan de ${bilan.nomAfficheHistorique()} du ${bilan.dateAffichee()} sera supprimé définitivement.", "The assessment for ${bilan.nomAfficheHistorique()} on ${bilan.dateAffichee()} will be permanently deleted.", "Die Einschätzung von ${bilan.nomAfficheHistorique()} vom ${bilan.dateAffichee()} wird endgültig gelöscht.", "La evaluación de ${bilan.nomAfficheHistorique()} del ${bilan.dateAffichee()} se eliminará definitivamente.")) },
             confirmButton = {
                 Button(onClick = { onSupprimer(); showConfirm = false },
                     colors = ButtonDefaults.buttonColors(containerColor = PremiumPalette.PrioriteUrgente)
@@ -466,9 +481,9 @@ fun BilanHistoriqueItem(bilan: BilanSauvegarde, onOuvrir: () -> Unit, onSupprime
         Column(modifier = Modifier.padding(18.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(bilan.nomChien, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(bilan.nomAfficheHistorique(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text(bilan.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (bilan.aDejaMordu) Icon(Icons.Rounded.Warning, contentDescription = null, tint = PremiumPalette.PrioriteUrgente, modifier = Modifier.size(18.dp))
@@ -480,7 +495,7 @@ fun BilanHistoriqueItem(bilan: BilanSauvegarde, onOuvrir: () -> Unit, onSupprime
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(if (isSystemInDarkTheme()) Color(0xFF342923) else Color(0xFFF0E5DC)).padding(horizontal = 10.dp, vertical = 5.dp)) {
-                    Text(bilan.profilType, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.profilTypeAffiche(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(couleurPriorite.copy(alpha = 0.12f)).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     Text(textePrioriteAction(priorite), style = MaterialTheme.typography.labelSmall, color = couleurPriorite, fontWeight = FontWeight.SemiBold)
@@ -501,7 +516,7 @@ fun QuatreAxesMini(peur: Int, attachement: Int, impulsivite: Int, reactivite: In
         ),
         listOf(
             "Security" to peur, "Bond" to attachement,
-            "Instincts" to impulsivite, "Cohabitation" to reactivite
+            "Instincts" to impulsivite, "Living together" to reactivite
         ),
         listOf(
             "Sicherheit" to peur, "Bindung" to attachement,
@@ -556,16 +571,16 @@ fun HistoriqueDetailScreen(modifier: Modifier = Modifier, bilan: BilanSauvegarde
     ) {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
 
-            if (bilan.aDejaMordu) AlerteMorsureCard(bilan.nomChien)
+            if (bilan.aDejaMordu) AlerteMorsureCard(bilan.nomAfficheHistorique())
 
             PremiumCard(centered = true) {
                 EditorialKicker(tr("Bilan sauvegardé", "Saved assessment", "Gespeicherte Einschätzung", "Evaluación guardada"), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.nomChien, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                Text(bilan.nomAfficheHistorique(), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(6.dp))
-                Text(bilan.date, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(10.dp))
-                AccentChip(bilan.profilType)
+                AccentChip(bilan.profilTypeAffiche())
             }
 
             PremiumCard(centered = true) {
@@ -594,22 +609,22 @@ fun HistoriqueDetailScreen(modifier: Modifier = Modifier, bilan: BilanSauvegarde
             }
 
             PremiumCard(centered = true) {
-                EditorialKicker(tr("Lecture principale", "Main reading", "Wichtigste Deutung", "Lectura principal"), centered = true)
+                EditorialKicker(tr("Lecture principale", "Main interpretation", "Wichtigste Deutung", "Interpretación principal"), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.hypothesePrincipale, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+                Text(bilan.hypotheseAffichee(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
             }
 
             PremiumCard(centered = true) {
-                EditorialKicker(tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primera pista concreta"), centered = true)
+                EditorialKicker(tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primer paso concreto"), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.conseilPrincipal, textAlign = TextAlign.Center)
+                Text(bilan.conseilAffiche(), textAlign = TextAlign.Center)
             }
 
             PremiumCard(centered = true) {
                 EditorialKicker(tr("Rappel", "Note", "Zur Erinnerung", "Recuerda"), centered = true)
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    tr("Ce bilan est un enregistrement indicatif. La situation de votre chat a pu évoluer depuis.", "This assessment is an indicative record. Your cat's situation may have changed since then.", "Diese Einschätzung ist eine unverbindliche Momentaufnahme. Die Situation Ihrer Katze kann sich seitdem verändert haben.", "Esta evaluación es un registro orientativo. La situación de tu gato puede haber cambiado desde entonces."),
+                    tr("Ce bilan est un enregistrement indicatif. La situation de votre chat a pu évoluer depuis.", "This assessment is a record for guidance only. Your cat's situation may have changed since then.", "Diese Einschätzung ist eine Momentaufnahme zur Orientierung. Die Situation Ihrer Katze kann sich seitdem verändert haben.", "Esta evaluación es un registro orientativo. La situación de tu gato puede haber cambiado desde entonces."),
                     textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall
                 )

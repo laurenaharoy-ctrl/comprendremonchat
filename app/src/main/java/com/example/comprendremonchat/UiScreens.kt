@@ -476,7 +476,7 @@ fun AccueilScreen(
                     Box(modifier = Modifier.size(width = 320.dp, height = 240.dp).background(Brush.radialGradient(listOf(Color.White.copy(alpha = if (isDark) 0.06f else 0.6f), Color.Transparent))))
                     Image(painter = painterResource(id = R.drawable.logo_accueil_rogne), contentDescription = tr("Logo Comprendre mon chat", "Understanding My Cat logo", "Logo Meine Katze verstehen", "Logotipo de Comprender a mi gato"), modifier = Modifier.height(210.dp), contentScale = ContentScale.Fit)
                 }
-                Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviourist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
+                Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviorist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(6.dp))
                 PrimaryGlowButton(text = stringResource(R.string.btn_demarrer), onClick = onCommencer, leading = { Icon(Icons.Rounded.Pets, contentDescription = null, tint = Color.White) })
@@ -888,14 +888,14 @@ fun ResultatScreen(
                     Text(tr("Continuez simplement à prendre soin de son quotidien :", "Simply keep taking care of everyday life:", "Achten Sie einfach weiterhin auf einen guten Alltag:", "Simplemente sigue cuidando su día a día:"), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.height(10.dp))
                     listOf(
-                        tr("Garder des repères stables : horaires des repas, coins de repos, bac propre.", "Keep a stable routine: regular meal times, resting spots, a clean litter box.", "Feste Gewohnheiten beibehalten: Fütterungszeiten, Ruheplätze, ein sauberes Katzenklo.", "Mantener rutinas estables: horarios de comida, lugares de descanso, arenero limpio."),
+                        tr("Garder des repères stables : horaires des repas, coins de repos, bac propre.", "Keep a stable routine: regular meal times, resting spots, a clean litter box.", "Feste Gewohnheiten beibehalten: Fütterungszeiten, Ruheplätze, ein sauberes Katzenklo.", "Mantener rutinas estables: horarios de comida, lugares de descanso, caja de arena limpia."),
                         tr("Lui offrir chaque jour des moments de jeu et d'exploration : jeux de chasse, hauteurs, cachettes.", "Offer play and exploration every day: hunting games, high spots, hiding places.", "Ihr täglich Spiel und Erkundung bieten: Jagdspiele, erhöhte Plätze, Verstecke.", "Ofrecerle cada día momentos de juego y exploración: juegos de caza, alturas, escondites."),
                         tr("Préserver des moments de calme et de complicité.", "Protect moments of calm and closeness.", "Momente der Ruhe und Verbundenheit pflegen.", "Preservar momentos de calma y complicidad.")
                     ).forEach { Bullet(it, centered = true); Spacer(modifier = Modifier.height(8.dp)) }
                     Spacer(modifier = Modifier.height(8.dp))
                     EncartDoux {
                         TitreEncart(stringResource(R.string.subsection_a_observer), Icons.Rounded.Visibility); Spacer(modifier = Modifier.height(8.dp))
-                        Text(tr("Tout changement inhabituel de comportement, d'appétit, de sommeil ou de propreté. Dans ce cas, n'hésitez pas à refaire le bilan.", "Any unusual change in behavior, appetite, sleep or litter habits. If that happens, feel free to take the assessment again.", "Jede ungewöhnliche Veränderung im Verhalten, beim Appetit, beim Schlaf oder bei der Sauberkeit. In diesem Fall die Einschätzung gern erneut durchführen.", "Cualquier cambio inusual de comportamiento, apetito, sueño o uso del arenero. En ese caso, no dudes en repetir la evaluación."), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
+                        Text(tr("Tout changement inhabituel de comportement, d'appétit, de sommeil ou de propreté. Dans ce cas, n'hésitez pas à refaire le bilan.", "Any unusual change in behavior, appetite, sleep or litter habits. If that happens, feel free to take the assessment again.", "Jede ungewöhnliche Veränderung im Verhalten, beim Appetit, beim Schlaf oder bei der Sauberkeit. In diesem Fall führen Sie die Einschätzung gern erneut durch.", "Cualquier cambio inusual de comportamiento, apetito, sueño o uso de la caja de arena. En ese caso, no dudes en repetir la evaluación."), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
                     }
                 } else {
                     AccentChip(stringResource(R.string.highlight_chip)); Spacer(modifier = Modifier.height(12.dp))
@@ -953,8 +953,8 @@ fun ResultatScreen(
             EncartMarron {
                 Text(
                     tr("Chaque chat est unique. Ce bilan est indicatif : il donne des repères pour $nom, mais l'observation du quotidien reste essentielle. Il ne remplace ni un vétérinaire, ni un professionnel du comportement.",
-                        "Every cat is unique. This assessment is indicative: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a behavior professional.",
-                        "Jede Katze ist einzigartig. Diese Einschätzung ist nur ein Anhaltspunkt: Sie gibt Orientierung für $nom, doch die Beobachtung im Alltag bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Verhalten.",
+                        "Every cat is unique. This assessment is for guidance only: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a feline behavior consultant.",
+                        "Jede Katze ist einzigartig. Diese Einschätzung ist nur ein Anhaltspunkt: Sie gibt Orientierung für $nom, doch die Beobachtung im Alltag bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Katzenverhaltensberaterin oder einen Katzenverhaltensberater.",
                         "Cada gato es único. Esta evaluación es orientativa: ofrece pautas para $nom, pero la observación del día a día sigue siendo esencial. No sustituye a un veterinario ni a un especialista en comportamiento animal."),
                     style = styleDoux(), textAlign = TextAlign.Center, color = Beige
                 )
@@ -1584,7 +1584,13 @@ fun ParametresScreen(modifier: Modifier = Modifier, onRevoirOnboarding: () -> Un
                 Text(stringResource(R.string.texte_confidentialite), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(14.dp))
                 SecondaryPremiumButton(stringResource(R.string.btn_politique_confidentialite), onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://laurenaharoy-ctrl.github.io/comprendremonchat/confidentialite.html"))
+                    val pageConfidentialite = when (appLang()) {
+                        AppLang.EN -> "confidentialite-en.html"
+                        AppLang.DE -> "confidentialite-de.html"
+                        AppLang.ES -> "confidentialite-es.html"
+                        AppLang.FR -> "confidentialite.html"
+                    }
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://laurenaharoy-ctrl.github.io/comprendremonchat/$pageConfidentialite"))
                     context.startActivity(intent)
                 }, leading = { Icon(Icons.Rounded.MenuBook, contentDescription = null) })
             }
@@ -1626,7 +1632,7 @@ fun InfoAvantQuestionnaireScreen(modifier: Modifier = Modifier, onCommencer: () 
 
             Text(tr(
                 "Comportementaliste animalier depuis 2007, j'ai créé cette application pour aider les propriétaires qui rencontrent des difficultés avec leur chat, et pour éviter que ces difficultés finissent en abandon.",
-                "As an animal behaviourist since 2007, I created this app to help owners who are having difficulties with their cat, and to keep those difficulties from ending in abandonment.",
+                "As an animal behaviorist since 2007, I created this app to help owners who are having difficulties with their cat, and to keep those difficulties from ending in abandonment.",
                 "Als Verhaltensberaterin für Tiere seit 2007 habe ich diese App entwickelt, um Haltern zu helfen, die Schwierigkeiten mit ihrer Katze haben, und um zu verhindern, dass diese Schwierigkeiten mit einer Abgabe oder Aussetzung enden.",
                 "Especialista en comportamiento animal desde 2007, creé esta aplicación para ayudar a los propietarios que tienen dificultades con su gato y para evitar que esas dificultades terminen en abandono."),
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())

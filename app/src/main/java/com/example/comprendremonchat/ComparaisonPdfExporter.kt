@@ -71,7 +71,7 @@ object ComparaisonPdfExporter {
         val evolutions = evolutionsAxes(avant, apres)
 
         // Titre
-        y = drawText(canvas, apres.nomChien, MARGIN, y, CONTENT_W.toInt(), makePaint(22f, COLOR_PRIMARY, bold = true), Layout.Alignment.ALIGN_CENTER)
+        y = drawText(canvas, apres.nomAfficheHistorique(), MARGIN, y, CONTENT_W.toInt(), makePaint(22f, COLOR_PRIMARY, bold = true), Layout.Alignment.ALIGN_CENTER)
         y = drawText(canvas, t("Évolution entre deux bilans", "Change between two assessments", "Entwicklung zwischen zwei Einschätzungen", "Evolución entre dos evaluaciones"),
             MARGIN, y + 2f, CONTENT_W.toInt(), makePaint(11f, COLOR_INK_SOFT, italic = true), Layout.Alignment.ALIGN_CENTER)
 
@@ -86,7 +86,7 @@ object ComparaisonPdfExporter {
 
         // Évolution par axe
         assurer(32f + 56f)
-        y = drawSectionTitle(canvas, y, t("Évolution par axe", "Change by axis", "Entwicklung je Achse", "Evolución por eje"))
+        y = drawSectionTitle(canvas, y, t("Évolution par axe", "Change by dimension", "Entwicklung je Bereich", "Evolución por dimensión"))
         evolutions.forEach { evolution ->
             assurer(56f)
             y = drawEvolution(canvas, y, evolution)
@@ -119,9 +119,7 @@ object ComparaisonPdfExporter {
 
         document.finishPage(page)
 
-        val nomFichierSafe = apres.nomChien.lowercase(Locale.getDefault())
-            .replace("\\s+".toRegex(), "_")
-            .replace("[^a-z0-9_]+".toRegex(), "")
+        val nomFichierSafe = nomFichierSur(apres.nomAfficheHistorique())
         val prefix = t("comparaison", "comparison", "vergleich", "comparacion")
         val file = File(context.cacheDir, "${prefix}_${nomFichierSafe.ifBlank { t("chat", "cat", "katze", "gato") }}.pdf")
         FileOutputStream(file).use { document.writeTo(it) }
@@ -145,7 +143,7 @@ object ComparaisonPdfExporter {
     private fun drawDateCard(canvas: Canvas, left: Float, top: Float, w: Float, h: Float, titre: String, bilan: BilanSauvegarde) {
         drawCard(canvas, left, top, left + w, top + h, COLOR_WARM_BG, COLOR_BORDER, 12f)
         canvas.drawText(titre, left + 12f, top + 18f, makePaint(8.5f, COLOR_PRIMARY_SOFT, bold = true))
-        drawText(canvas, bilan.date, left + 12f, top + 24f, (w - 24f).toInt(), makePaint(10f, COLOR_INK))
+        drawText(canvas, bilan.dateAffichee(), left + 12f, top + 24f, (w - 24f).toInt(), makePaint(10f, COLOR_INK))
         if (bilan.estReference) {
             canvas.drawText(texteBilanDeReference(), left + 12f, top + h - 10f, makePaint(8.5f, COLOR_REFERENCE, bold = true))
         }

@@ -31,11 +31,50 @@ data class BilanSauvegarde(
     val conseilPrincipal: String,
     val aDejaMordu: Boolean,
     // Bilan marqué comme « Bilan de référence » (un seul par animal) — absent des anciens bilans : false par défaut
-    val estReference: Boolean = false
+    val estReference: Boolean = false,
+    // Clé stable de l’hypothèse (absente des anciens bilans : texte stocké utilisé en repli)
+    val hypotheseCle: String = ""
 )
 
 /** Clé qui permet de regrouper les bilans d'un même animal (insensible aux majuscules et aux espaces). */
-fun BilanSauvegarde.cleAnimal(): String = nomChien.trim().lowercase(Locale.ROOT)
+fun BilanSauvegarde.cleAnimal(): String {
+    val nom = nomChien.trim().lowercase(Locale.ROOT)
+    // Le repli « votre chat » a pu être stocké dans une autre langue : même animal, même clé.
+    return if (nom in setOf("votre chat", "your cat", "ihre katze", "tu gato")) "" else nom
+}
+
+/** Nom affiché dans la langue actuelle si le bilan avait été sauvegardé sans prénom. */
+fun BilanSauvegarde.nomAfficheHistorique(): String =
+    if (cleAnimal().isEmpty()) nomChatAffiche("") else nomChien
+
+/** Date reformatée dans la langue actuelle depuis le timestamp stocké. */
+fun BilanSauvegarde.dateAffichee(): String {
+    if (dateTimestamp <= 0L) return date
+    val instant = Date(dateTimestamp)
+    return when (appLang()) {
+        AppLang.EN -> SimpleDateFormat("MMMM d, yyyy 'at' h:mm a", Locale.ENGLISH).format(instant)
+        AppLang.DE -> SimpleDateFormat("d. MMMM yyyy 'um' HH:mm", Locale.GERMAN).format(instant)
+        AppLang.ES -> SimpleDateFormat("d 'de' MMMM 'de' yyyy 'a las' HH:mm", Locale("es")).format(instant)
+        else -> SimpleDateFormat("d MMMM yyyy 'à' HH'h'mm", Locale.FRENCH).format(instant)
+    }
+}
+
+/** Profil régénéré dans la langue actuelle depuis les scores stockés. */
+fun BilanSauvegarde.profilTypeAffiche(): String =
+    determinerProfilTypeTraduit(peur, attachement, impulsivite, reactivite)
+
+/** Hypothèse réaffichée dans la langue actuelle si sa clé est connue, sinon texte stocké. */
+fun BilanSauvegarde.hypotheseAffichee(): String =
+    texteHypothesePrincipale(hypotheseCle, hypothesePrincipale)
+
+/** Conseil régénéré dans la langue actuelle depuis les scores stockés. */
+fun BilanSauvegarde.conseilAffiche(): String {
+    val axePrincipal = listOf(
+        Axe.SECURITE to peur, Axe.LIEN to attachement,
+        Axe.INSTINCTS to impulsivite, Axe.COHABITATION to reactivite
+    ).maxByOrNull { it.second }!!.first
+    return conseilPrincipalTraduit(axePrincipal, peur, attachement, impulsivite, reactivite)
+}
 
 /**
  * Chaque animal a toujours un bilan de référence : celui choisi par l'utilisateur,
@@ -57,9 +96,9 @@ object HistoriqueManager {
         val bilan = BilanSauvegarde(
             id = UUID.randomUUID().toString(),
             date = when (appLang()) {
-                AppLang.EN -> SimpleDateFormat("MMMM dd, yyyy 'at' hh:mm a", Locale.ENGLISH).format(Date())
+                AppLang.EN -> SimpleDateFormat("MMMM d, yyyy 'at' h:mm a", Locale.ENGLISH).format(Date())
                 AppLang.DE -> SimpleDateFormat("dd. MMMM yyyy 'um' HH:mm", Locale.GERMAN).format(Date())
-                AppLang.ES -> SimpleDateFormat("d 'de' MMMM 'de' yyyy, HH:mm", Locale("es")).format(Date())
+                AppLang.ES -> SimpleDateFormat("d 'de' MMMM 'de' yyyy 'a las' HH:mm", Locale("es")).format(Date())
                 else -> SimpleDateFormat("dd MMMM yyyy 'à' HH'h'mm", Locale.FRENCH).format(Date())
             },
             dateTimestamp = System.currentTimeMillis(),
@@ -73,7 +112,8 @@ object HistoriqueManager {
             reactivite = analyse.reactivite,
             hypothesePrincipale = analyse.hypothesePrincipale,
             conseilPrincipal = analyse.conseilPrincipal,
-            aDejaMordu = analyse.aDejaMordu
+            aDejaMordu = analyse.aDejaMordu,
+            hypotheseCle = analyse.hypotheseCle
         )
 
         context.historiqueDataStore.edit { prefs ->
@@ -162,6 +202,7 @@ object HistoriqueManager {
             put("conseilPrincipal", bilan.conseilPrincipal)
             put("aDejaMordu", bilan.aDejaMordu)
             put("estReference", bilan.estReference)
+            put("hypotheseCle", bilan.hypotheseCle)
         }
     }
 
@@ -185,7 +226,8 @@ object HistoriqueManager {
                     hypothesePrincipale = obj.getString("hypothesePrincipale"),
                     conseilPrincipal = obj.getString("conseilPrincipal"),
                     aDejaMordu = obj.getBoolean("aDejaMordu"),
-                    estReference = obj.optBoolean("estReference", false)
+                    estReference = obj.optBoolean("estReference", false),
+                    hypotheseCle = obj.optString("hypotheseCle", "")
                 )
             }
         } catch (e: Exception) {

@@ -77,7 +77,8 @@ data class ResultatAnalyse(
     val marquageHabitudePostSterilisation: Boolean = false,
     val suspicionDeclinCognitif: Boolean = false,
     val cibleAgressionAnimal: Boolean = false,
-    val lieuResidence: Int? = null
+    val lieuResidence: Int? = null,
+    val hypotheseCle: String = ""
 )
 
 // ═══════════════════════════════════════════════════════════
@@ -190,28 +191,28 @@ val categoriesRacesChatEn = listOf(
 )
 
 val categoriesRacesChatDe = listOf(
-    CategorieRace("europeen", "Europäisch Kurzhaar / Mischling",
+    CategorieRace("europeen", "Hauskatze (Europäisch Kurzhaar)",
         listOf("Große Anpassungsfähigkeit", "Temperament je nach individueller Geschichte unterschiedlich"),
         "Die frühe Sozialisierung spielt eine entscheidende Rolle für ihr emotionales Gleichgewicht."),
     CategorieRace("maine_coon", "Maine Coon",
         listOf("Ausgeprägte Geselligkeit", "Großes Bedürfnis nach Beschäftigung", "Starke Bindung an ihre Familie"),
         "Mangelnde Beschäftigung kann Langeweile und Ersatzverhalten auslösen."),
-    CategorieRace("persan", "Perser",
+    CategorieRace("persan", "Perserkatze",
         listOf("Ruhiges, ausgeglichenes Temperament", "Empfindlich gegenüber Veränderungen", "Bedürfnis nach Ruhe"),
         "Störungen in der Umgebung können sie trotz ihrer scheinbaren Ruhe leicht aus dem Gleichgewicht bringen."),
-    CategorieRace("siamois", "Siam",
+    CategorieRace("siamois", "Siamkatze",
         listOf("Sehr gesprächig", "Intensive Bindung", "Emotional sehr ausdrucksstark"),
-        "Trennungsangst und übermäßiges Miauen kommen in dieser Gruppe häufiger vor."),
+        "Trennungsangst und übermäßige Vokalisationen kommen in dieser Gruppe häufiger vor."),
     CategorieRace("ragdoll", "Ragdoll",
         listOf("Sehr große Toleranz", "Starkes Bedürfnis nach menschlicher Nähe", "Wenig konfliktfreudig"),
         "Die Toleranz der Ragdoll sollte nicht mit fehlenden Bedürfnissen verwechselt werden – sie kann still leiden."),
-    CategorieRace("bengal", "Bengal",
+    CategorieRace("bengal", "Bengalkatze",
         listOf("Sehr hohes Energieniveau", "Intensives Bedürfnis nach Beschäftigung", "Starke Persönlichkeit"),
         "Mangelnde körperliche und geistige Beschäftigung kann schnell problematisches Verhalten auslösen."),
     CategorieRace("british", "Britisch Kurzhaar",
         listOf("Ruhiges, unabhängiges Temperament", "Verträgt das Alleinsein gut", "Wenig ausdrucksstark"),
         "Die scheinbare Ruhe dieser Rasse kann Stress verbergen, wenn die feinen Signale nicht erkannt werden."),
-    CategorieRace("abyssin", "Abessinier",
+    CategorieRace("abyssin", "Abessinierkatze",
         listOf("Sehr aktiv und neugierig", "Bedürfnis nach Freiheit", "Verträgt Langeweile schlecht"),
         "Eine abwechslungsreich gestaltete Umgebung ist unerlässlich – sie langweilt sich schnell und reagiert stark."),
     CategorieRace("sacre_birmanie", "Heilige Birma",
@@ -234,7 +235,7 @@ val categoriesRacesChatEs = listOf(
         "Los cambios en su entorno pueden desestabilizarlo con facilidad, a pesar de su calma aparente."),
     CategorieRace("siamois", "Siamés",
         listOf("Muy hablador", "Apego intenso", "Muy expresivo emocionalmente"),
-        "La ansiedad por separación y los maullidos excesivos son más frecuentes en este grupo."),
+        "La ansiedad por separación y las vocalizaciones excesivas son más frecuentes en este grupo."),
     CategorieRace("ragdoll", "Ragdoll",
         listOf("Tolerancia muy alta", "Gran necesidad de presencia humana", "Poco conflictivo"),
         "No hay que confundir su tolerancia con una ausencia de necesidades: puede sufrir en silencio."),
@@ -531,8 +532,13 @@ object QuestionnaireEngine {
         val protLabel = tr("Éléments favorables", "Protective factors", "Günstige Faktoren", "Factores favorables")
         val hypoLabel = tr("Hypothèse", "Hypothesis", "Hypothese", "Hipótesis")
         val sep = tr(" : ", ": ", ": ", ": ")
-        val aggr = if (aggravants.isNotEmpty()) "$aggrLabel$sep${aggravants.joinToString(", ")}." else ""
-        val prot = if (protecteurs.isNotEmpty()) "$protLabel$sep${protecteurs.joinToString(", ")}." else ""
+        fun listeFacteurs(facteurs: List<String>): String =
+            facteurs.joinToString(", ") { facteur ->
+                if (appLang() == AppLang.DE) facteur
+                else facteur.replaceFirstChar { it.lowercase() }
+            }
+        val aggr = if (aggravants.isNotEmpty()) "$aggrLabel$sep${listeFacteurs(aggravants)}." else ""
+        val prot = if (protecteurs.isNotEmpty()) "$protLabel$sep${listeFacteurs(protecteurs)}." else ""
         return listOf(intro, "$hypoLabel$sep$hypothese", aggr, prot).filter { it.isNotBlank() }.joinToString("\n\n")
     }
 
@@ -618,12 +624,12 @@ object QuestionnaireEngine {
                             append("Eine gezielte Verhaltensbegleitung für genau diesen Punkt wird empfohlen.")
                             return@buildString
                         }
-                        append("Der instinktive Frust von $nom kann mehrere Ursachen haben. ")
-                        append("Die Katze ist ein einzelgängerischer Jäger, dessen Bedürfnisse nach Jagen, Erkunden und Kratzen tief verankert sind – eine Umgebung, die das nicht zulässt, erzeugt unweigerlich Frust. ")
-                        if (reponsesChoix["acces_exterieur"] == 2) append("Ohne Freigang fehlen der Katze viele natürliche Reize, die diese Instinkte in geordnete Bahnen lenken. ")
+                        append("Die instinktive Frustration von $nom kann mehrere Ursachen haben. ")
+                        append("Die Katze ist ein einzelgängerischer Jäger, dessen Bedürfnisse nach Jagen, Erkunden und Kratzen tief verankert sind – eine Umgebung, die das nicht zulässt, erzeugt unweigerlich Frustration. ")
+                        if (reponsesChoix["acces_exterieur"] == 2) append("Ohne Zugang nach draußen fehlen der Katze viele natürliche Reize, die diese Instinkte in geordnete Bahnen lenken. ")
                         if (reponsesChoix["vie_interieur"] == 2 || reponsesChoix["vie_interieur"] == 3) append("Eine wenig abwechslungsreich gestaltete Wohnung verstärkt diesen Mangel an Ventilen für ihre natürlichen Instinkte. ")
                         val raceCat = reponsesChoix["race_categorie"]
-                        if (raceCat == 5 || raceCat == 7) append("Manche Rassen wie Bengal oder Abessinier wurden auf ein sehr hohes Energieniveau gezüchtet, was dieses Bedürfnis nach Beschäftigung noch verstärkt. ")
+                        if (raceCat == 5 || raceCat == 7) append("Manche Rassen wie Bengalkatze oder Abessinierkatze wurden auf ein sehr hohes Energieniveau gezüchtet, was dieses Bedürfnis nach Beschäftigung noch verstärkt. ")
                         append("Das ist kein Charakterproblem, sondern ein Grundbedürfnis, das sich ausdrücken will – mangels passender Alternative manchmal auf unerwünschte Weise.")
                     }
                     Axe.COHABITATION -> buildString {
@@ -673,7 +679,7 @@ object QuestionnaireEngine {
                     }
                     Axe.COHABITATION -> buildString {
                         append("Las dificultades de convivencia de $nom pueden explicarse por varios factores. ")
-                        append("El gato es muy sensible a su territorio: la competencia por los recursos (comida, arenero, lugar de descanso) es una fuente importante de tensión en los hogares con varios gatos. ")
+                        append("El gato es muy sensible a su territorio: la competencia por los recursos (comida, caja de arena, lugar de descanso) es una fuente importante de tensión en los hogares con varios gatos. ")
                         if (estMaleEntier(reponsesChoix)) append("En un macho sin esterilizar, el marcaje con orina y los comportamientos de intimidación son frecuentes y pueden alimentar los conflictos con los otros animales de la casa. ")
                         if (reponsesChoix["changement_recent"] == 2) append("La llegada de un nuevo animal o de un nuevo miembro de la familia puede haber roto un equilibrio territorial frágil. ")
                         append("Una presentación demasiado rápida entre animales, sin una fase de familiarización progresiva, es una de las causas más frecuentes de tensiones duraderas. ")
@@ -785,7 +791,8 @@ object QuestionnaireEngine {
             suspicionDeclinCognitif = reponsesChoix["age"] == 3 &&
                     (reponsesChoix["senior_desorientation"] == 2 || reponsesChoix["senior_vocalise_nocturne"] == 2),
             cibleAgressionAnimal = reponsesChoix["cible_agression"] == 1,
-            lieuResidence = reponsesChoix["lieu_residence"]
+            lieuResidence = reponsesChoix["lieu_residence"],
+            hypotheseCle = cleHypothesePrincipale(reponsesChoix, securite, lien, instincts, cohabitation, contexte)
         )
     }
 
@@ -805,21 +812,21 @@ fun questionsApplication(): List<Question> {
         QuestionTexte("nom_chat", tr("Quel est le prénom de votre chat ?", "What is your cat's name?", "Wie heißt Ihre Katze?", "¿Cómo se llama tu gato?")),
 
         QuestionChoix("race_categorie",
-            tr("À quelle famille de races appartient votre chat ?", "Which breed family does your cat belong to?", "Zu welcher Rassegruppe gehört Ihre Katze?", "¿A qué grupo de razas pertenece tu gato?"),
+            tr("À quelle famille de races appartient votre chat ?", "Which breed group does your cat belong to?", "Zu welcher Rassegruppe gehört Ihre Katze?", "¿A qué grupo de razas pertenece tu gato?"),
             trList(
                 listOf("Européen / Gouttière", "Maine Coon", "Persan", "Siamois", "Ragdoll",
                     "Bengal", "British Shorthair", "Abyssin", "Sacré de Birmanie", "Autre race / inconnu"),
                 listOf("European / Mixed breed", "Maine Coon", "Persian", "Siamese", "Ragdoll",
                     "Bengal", "British Shorthair", "Abyssinian", "Birman", "Other breed / unknown"),
-                listOf("Europäisch Kurzhaar / Mischling", "Maine Coon", "Perser", "Siam", "Ragdoll",
-                    "Bengal", "Britisch Kurzhaar", "Abessinier", "Heilige Birma", "Andere Rasse / unbekannt")
+                listOf("Hauskatze (Europäisch Kurzhaar)", "Maine Coon", "Perserkatze", "Siamkatze", "Ragdoll",
+                    "Bengalkatze", "Britisch Kurzhaar", "Abessinierkatze", "Heilige Birma", "Andere Rasse / unbekannt")
             ,
                 listOf("Europeo / común", "Maine coon", "Persa", "Siamés", "Ragdoll", "Bengalí", "British shorthair", "Abisinio", "Sagrado de Birmania", "Otra raza / desconocida"))),
 
         QuestionChoix("age",
             tr("Quel âge a votre chat ?", "How old is your cat?", "Wie alt ist Ihre Katze?", "¿Qué edad tiene tu gato?"),
             trList(listOf("Moins d'1 an (chaton)", "Entre 1 et 3 ans", "Entre 4 et 8 ans", "9 ans et plus (senior)"), listOf("Under 1 year (kitten)", "Between 1 and 3 years", "Between 4 and 8 years", "9 years and over (senior)"), listOf("Unter 1 Jahr (Kätzchen)", "Zwischen 1 und 3 Jahren", "Zwischen 4 und 8 Jahren", "9 Jahre und älter (Senior)"),
-                listOf("Menos de 1 año (gatito)", "Entre 1 y 3 años", "Entre 4 y 8 años", "9 años o más (sénior)"))),
+                listOf("Menos de 1 año (gatito)", "Entre 1 y 3 años", "Entre 4 y 8 años", "9 años o más (mayor)"))),
 
         QuestionChoix("senior_desorientation",
             tr("Votre chat semble-t-il parfois désorienté ou perdu dans des endroits qu'il connaît bien ?", "Does your cat sometimes seem disoriented or lost in places it knows well?", "Wirkt Ihre Katze manchmal orientierungslos oder verloren an Orten, die sie gut kennt?", "¿Tu gato parece a veces desorientado o perdido en lugares que conoce bien?"),
@@ -827,7 +834,7 @@ fun questionsApplication(): List<Question> {
                 listOf("No, nunca", "A veces, ocasionalmente", "Sí, con regularidad"))),
 
         QuestionChoix("senior_vocalise_nocturne",
-            tr("Depuis quelque temps, votre chat vocalise-t-il ou erre-t-il la nuit sans raison apparente (pas de faim, pas de demande d'attention identifiable) ?", "Has your cat recently been vocalizing or wandering at night for no apparent reason (not hungry, not obviously seeking attention)?", "Miaut oder wandert Ihre Katze seit einiger Zeit nachts ohne erkennbaren Grund umher (kein Hunger, kein erkennbarer Wunsch nach Aufmerksamkeit)?", "Desde hace un tiempo, ¿tu gato maúlla o deambula por la noche sin motivo aparente (no tiene hambre ni busca claramente atención)?"),
+            tr("Depuis quelque temps, votre chat vocalise-t-il ou erre-t-il la nuit sans raison apparente (pas de faim, pas de demande d'attention identifiable) ?", "Has your cat recently been vocalizing or wandering at night for no apparent reason (not hungry, not obviously seeking attention)?", "Vokalisiert oder wandert Ihre Katze seit einiger Zeit nachts ohne erkennbaren Grund umher (kein Hunger, kein erkennbarer Wunsch nach Aufmerksamkeit)?", "Desde hace un tiempo, ¿tu gato vocaliza o deambula por la noche sin motivo aparente (no tiene hambre ni busca claramente atención)?"),
             trList(listOf("Non, jamais", "Parfois, occasionnellement", "Oui, régulièrement"), listOf("No, never", "Sometimes, occasionally", "Yes, regularly"), listOf("Nein, nie", "Manchmal, gelegentlich", "Ja, regelmäßig"),
                 listOf("No, nunca", "A veces, ocasionalmente", "Sí, con regularidad"))),
 
@@ -837,7 +844,7 @@ fun questionsApplication(): List<Question> {
                 listOf("Un macho esterilizado", "Una hembra esterilizada", "Un macho sin esterilizar", "Una hembra sin esterilizar"))),
 
         QuestionChoix("acces_exterieur",
-            tr("Votre chat a-t-il accès à l'extérieur ?", "Does your cat have access to the outdoors?", "Hat Ihre Katze Freigang?", "¿Tu gato tiene acceso al exterior?"),
+            tr("Votre chat a-t-il accès à l'extérieur ?", "Does your cat have access to the outdoors?", "Hat Ihre Katze Zugang nach draußen?", "¿Tu gato tiene acceso al exterior?"),
             trList(listOf("Oui, librement", "Oui, de façon contrôlée (balcon sécurisé, jardin surveillé)", "Non, uniquement en intérieur"), listOf("Yes, freely", "Yes, in a controlled way (secure balcony, supervised garden)", "No, indoors only"), listOf("Ja, frei", "Ja, kontrolliert (gesicherter Balkon, beaufsichtigter Garten)", "Nein, nur in der Wohnung"),
                 listOf("Sí, libremente", "Sí, de forma controlada (balcón protegido, jardín vigilado)", "No, solo dentro de casa"))),
 
@@ -851,8 +858,8 @@ fun questionsApplication(): List<Question> {
                     "Decent but could be better", "Not very stimulating",
                     "I'm not really sure", "My cat has access to the outdoors"),
                 listOf("Abwechslungsreich gestaltet (Kratzbäume, erhöhte Plätze, abwechslungsreiches Spielzeug, zugängliche Fenster)",
-                    "Ordentlich, aber ausbaufähig", "Wenig anregend",
-                    "Ich weiß es nicht genau", "Meine Katze hat Freigang")
+                    "In Ordnung, aber verbesserungsfähig", "Wenig anregend",
+                    "Ich weiß es nicht genau", "Meine Katze hat Zugang nach draußen")
             ,
                 listOf("Enriquecido (rascadores, zonas altas, juguetes variados, ventanas accesibles)", "Correcto, pero mejorable", "Poco estimulante", "No lo sé muy bien", "Mi gato tiene acceso al exterior"))),
 
@@ -872,7 +879,7 @@ fun questionsApplication(): List<Question> {
                     "Sie versteckt sich und braucht lange, um wiederzukommen",
                     "Sie gerät völlig in Panik und bleibt lange verunsichert")
             ,
-                listOf("Se queda tranquilo o se recupera rápido", "Se sobresalta o se agita, pero se recupera en pocos minutos", "Se esconde y tarda mucho en volver", "Entra en pánico total y se queda alterado mucho tiempo")),
+                listOf("Mantiene la calma o se recupera rápido", "Se sobresalta o se agita, pero se recupera en pocos minutos", "Se esconde y tarda mucho en volver", "Entra en pánico total y permanece con inquietud mucho tiempo")),
             axe = Axe.SECURITE, scoreParOption = listOf(0, 1, 2, 4), signalAlerte = true),
 
         QuestionChoix("reaction_inconnu",
@@ -981,16 +988,16 @@ fun questionsApplication(): List<Question> {
                     "It shows clear signs of distress (intense agitation, prolonged loud vocalizing)",
                     "I don't know"),
                 listOf("Sie scheint ruhig damit zurechtzukommen",
-                    "Sie miaut vielleicht ein wenig, wenn Sie gehen, beruhigt sich aber",
-                    "Sie miaut oder wird deutlich unruhig",
-                    "Sie zeigt deutliche Anzeichen von Not (starke Unruhe, lautes und anhaltendes Miauen)",
+                    "Sie vokalisiert vielleicht ein wenig, wenn Sie gehen, beruhigt sich aber",
+                    "Sie vokalisiert oder wird deutlich unruhig",
+                    "Sie zeigt deutliche Anzeichen von Not (starke Unruhe, laute und anhaltende Vokalisationen)",
                     "Ich weiß es nicht")
             ,
-                listOf("Parece llevarlo con tranquilidad", "Puede maullar un poco cuando te vas, pero se calma", "Maúlla o se agita de forma notable", "Muestra señales claras de angustia (agitación intensa, maullidos fuertes y prolongados)", "No lo sé")),
+                listOf("Parece llevarlo con tranquilidad", "Puede vocalizar un poco cuando te vas, pero se calma", "Vocaliza o se agita de forma notable", "Muestra señales claras de angustia (agitación intensa, vocalizaciones fuertes y prolongadas)", "No lo sé")),
             axe = Axe.LIEN, scoreParOption = listOf(0, 1, 2, 4, 0), signalAlerte = true),
 
         QuestionChoix("proprete_stress",
-            tr("Votre chat a-t-il déjà fait ses besoins en dehors de sa litière ?", "Has your cat ever relieved itself outside its litter box?", "Hat sich Ihre Katze schon einmal außerhalb ihres Katzenklos gelöst?", "¿Tu gato ha hecho alguna vez sus necesidades fuera del arenero?"),
+            tr("Votre chat a-t-il déjà fait ses besoins en dehors de sa litière ?", "Has your cat ever relieved itself outside its litter box?", "Hat sich Ihre Katze schon einmal außerhalb ihres Katzenklos gelöst?", "¿Tu gato ha hecho alguna vez sus necesidades fuera de la caja de arena?"),
             trList(
                 listOf("Non, jamais",
                     "Très rarement, dans des circonstances exceptionnelles",
@@ -1014,7 +1021,7 @@ fun questionsApplication(): List<Question> {
                 listOf("Orina", "Heces", "Ambas"))),
 
         QuestionChoix("demande_attention_vocale",
-            tr("Votre chat vocalise-t-il de façon insistante pour obtenir votre attention (que vous soyez présent(e) ou après une absence) ?", "Does your cat vocalize insistently to get your attention (whether you are present or after an absence)?", "Miaut Ihre Katze beharrlich, um Ihre Aufmerksamkeit zu bekommen (während Sie da sind oder nach einer Abwesenheit)?", "¿Tu gato maúlla con insistencia para conseguir tu atención (cuando estás presente o después de una ausencia)?"),
+            tr("Votre chat vocalise-t-il de façon insistante pour obtenir votre attention (que vous soyez présent(e) ou après une absence) ?", "Does your cat vocalize insistently to get your attention (whether you are present or after an absence)?", "Vokalisiert Ihre Katze beharrlich, um Ihre Aufmerksamkeit zu bekommen (während Sie da sind oder nach einer Abwesenheit)?", "¿Tu gato vocaliza con insistencia para conseguir tu atención (cuando estás presente o después de una ausencia)?"),
             trList(
                 listOf("Non, rarement — il accepte facilement d'attendre",
                     "Il vocalise parfois pour demander de l'attention, puis se calme",
@@ -1025,11 +1032,11 @@ fun questionsApplication(): List<Question> {
                     "It insists strongly (meows, causes trouble) to get attention",
                     "It can become agitated or aggressive if ignored"),
                 listOf("Nein, selten – sie kann gut warten",
-                    "Sie miaut manchmal, um Aufmerksamkeit zu fordern, und beruhigt sich dann",
-                    "Sie bleibt sehr hartnäckig (miaut, stellt etwas an), um Aufmerksamkeit zu bekommen",
+                    "Sie vokalisiert manchmal, um Aufmerksamkeit zu fordern, und beruhigt sich dann",
+                    "Sie bleibt sehr hartnäckig (vokalisiert, stellt etwas an), um Aufmerksamkeit zu bekommen",
                     "Sie kann unruhig oder aggressiv werden, wenn sie ignoriert wird")
             ,
-                listOf("No, rara vez: acepta esperar sin problema", "A veces maúlla para pedir atención y luego se calma", "Insiste mucho (maúlla, hace travesuras) para llamar la atención", "Puede agitarse o volverse agresivo si lo ignoras")),
+                listOf("No, rara vez: acepta esperar sin problema", "A veces vocaliza para pedir atención y luego se calma", "Insiste mucho (vocaliza, hace travesuras) para llamar la atención", "Puede agitarse o mostrar agresividad si lo ignoras")),
             axe = Axe.LIEN, scoreParOption = listOf(0, 0, 2, 3)),
 
         QuestionChoix("jeu_chasse",
@@ -1071,7 +1078,7 @@ fun questionsApplication(): List<Question> {
             axe = Axe.INSTINCTS, scoreParOption = listOf(0, 1, 2, 3)),
 
         QuestionChoix("hyperactivite_nocturne",
-            tr("Votre chat présente-t-il une hyperactivité nocturne (courses, sauts, vocalisations la nuit) ?", "Does your cat show nocturnal hyperactivity (running, jumping, vocalizing at night)?", "Ist Ihre Katze nachts überaktiv (Rennen, Springen, Miauen in der Nacht)?", "¿Tu gato tiene hiperactividad nocturna (carreras, saltos, maullidos por la noche)?"),
+            tr("Votre chat présente-t-il une hyperactivité nocturne (courses, sauts, vocalisations la nuit) ?", "Does your cat show nocturnal hyperactivity (running, jumping, vocalizing at night)?", "Ist Ihre Katze nachts überaktiv (Rennen, Springen, Vokalisationen in der Nacht)?", "¿Tu gato tiene hiperactividad nocturna (carreras, saltos, vocalizaciones por la noche)?"),
             trList(
                 listOf("Non, il est calme la nuit", "Parfois, occasionnellement",
                     "Souvent — cela perturbe régulièrement votre sommeil", "Toutes les nuits — c'est un problème important"),
@@ -1080,7 +1087,7 @@ fun questionsApplication(): List<Question> {
                 listOf("Nein, sie ist nachts ruhig", "Manchmal, gelegentlich",
                     "Oft – sie stört regelmäßig Ihren Schlaf", "Jede Nacht – das ist ein großes Problem")
             ,
-                listOf("No, está tranquilo por la noche", "A veces, ocasionalmente", "A menudo: altera tu sueño con regularidad", "Todas las noches: es un problema importante")),
+                listOf("No, permanece en calma por la noche", "A veces, ocasionalmente", "A menudo: altera tu sueño con regularidad", "Todas las noches: es un problema importante")),
             axe = Axe.INSTINCTS, scoreParOption = listOf(0, 1, 3, 4), signalAlerte = true),
 
         QuestionChoix("comportement_alimentaire",
@@ -1092,7 +1099,7 @@ fun questionsApplication(): List<Question> {
                     "Il a des variations importantes d'appétit (refuse de manger ou mange de façon compulsive)"),
                 listOf("Normal — it eats well, at its own pace",
                     "It eats very fast or often begs",
-                    "It steals food or rummages through bins",
+                    "It steals food or rummages through trash cans",
                     "It has significant appetite variations (refuses to eat or eats compulsively)"),
                 listOf("Normal – sie frisst gut, in ihrem eigenen Tempo",
                     "Sie frisst sehr schnell oder bettelt oft",
@@ -1214,8 +1221,8 @@ fun questionsApplication(): List<Question> {
             tr("Comment cela s'est-il passé ?", "How did it happen?", "Wie ist es passiert?", "¿Cómo ocurrió?"),
             trList(listOf("Un pincement ou un coup de patte pour dire « stop » (pendant les caresses, la manipulation, le jeu)", "Une vraie attaque (morsure ou griffure appuyée, sans prévenir ou en poursuivant la personne)"),
                 listOf("A nip or a swipe of the paw to say \"stop\" (during petting, handling or play)", "A real attack (a hard bite or scratch, without warning or while chasing the person)"),
-                listOf("Ein Zwicken oder ein Pfotenhieb, um „Stopp“ zu sagen (beim Streicheln, Anfassen oder Spielen)", "Ein echter Angriff (fester Biss oder Kratzer, ohne Vorwarnung oder indem sie die Person verfolgt)"),
-                listOf("Un pellizco o un zarpazo para decir «basta» (durante las caricias, la manipulación o el juego)", "Un verdadero ataque (mordisco o arañazo fuerte, sin avisar o persiguiendo a la persona)")),
+                listOf("Ein leichtes Zubeißen oder ein Pfotenhieb, um „Stopp“ zu sagen (beim Streicheln, Anfassen oder Spielen)", "Ein echter Angriff (fester Biss oder Kratzer, ohne Vorwarnung oder indem sie die Person verfolgt)"),
+                listOf("Un mordisquito o un zarpazo para decir «basta» (durante las caricias, la manipulación o el juego)", "Un verdadero ataque (mordisco o arañazo fuerte, sin avisar o persiguiendo a la persona)")),
             axe = Axe.COHABITATION, scoreParOption = listOf(0, 0)),
 
         QuestionChoix("frequence_griffure",
@@ -1241,7 +1248,7 @@ fun questionsApplication(): List<Question> {
             axe = Axe.COHABITATION),
 
         QuestionChoix("defense_ressources",
-            tr("Votre chat défend-il ses ressources (gamelle, litière, coin de repos) de façon agressive ?", "Does your cat defend its resources (bowl, litter box, resting spot) aggressively?", "Verteidigt Ihre Katze ihre Ressourcen (Napf, Katzenklo, Liegeplatz) aggressiv?", "¿Tu gato defiende sus recursos (comedero, arenero, lugar de descanso) de forma agresiva?"),
+            tr("Votre chat défend-il ses ressources (gamelle, litière, coin de repos) de façon agressive ?", "Does your cat defend its resources (bowl, litter box, resting spot) aggressively?", "Verteidigt Ihre Katze ihre Ressourcen (Napf, Katzenklo, Liegeplatz) aggressiv?", "¿Tu gato defiende sus recursos (comedero, caja de arena, lugar de descanso) de forma agresiva?"),
             trList(
                 listOf("Non, jamais",
                     "Parfois — il grogne ou siffle si on s'approche",
