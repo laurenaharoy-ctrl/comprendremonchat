@@ -293,5 +293,89 @@ fun ficheRace(id: String): FicheRace? = when (id) {
         tr("12 à 16 ans", "12 to 16 years", "12 bis 16 Jahre", "de 12 a 16 años"),
         urlFiche("devon-rex", "devon-rex", "devon-rex", "devon-rex"))
 
+    "somali" -> FicheRace(
+        tr("S'il s'ennuie, il grimpe partout, fait tomber les objets et explore les placards. Son énergie de chasseur peut se reporter sur les mains et les chevilles, et il vit mal la solitude.",
+            "If bored, he climbs everywhere, knocks things over and explores the cupboards. His hunting energy can turn to hands and ankles, and he copes poorly with being alone.",
+            "Langweilt er sich, klettert er überall hinauf, wirft Gegenstände herunter und erkundet die Schränke. Seine Jagdenergie kann sich auf Hände und Knöchel richten, und er verträgt das Alleinsein schlecht.",
+            "Si se aburre, trepa por todas partes, tira objetos y explora los armarios. Su energía de cazador puede dirigirse a las manos y los tobillos, y lleva mal la soledad."),
+        tr("Déficit en pyruvate kinase, atrophie progressive de la rétine, amylose rénale, gingivite et maladie parodontale.",
+            "Pyruvate kinase deficiency, progressive retinal atrophy, renal amyloidosis, gingivitis and periodontal disease.",
+            "Pyruvatkinase-Mangel, progressive Retinaatrophie, Nierenamyloidose, Zahnfleischentzündung und Parodontitis.",
+            "Déficit de piruvato quinasa, atrofia progresiva de retina, amiloidosis renal, gingivitis y enfermedad periodontal."),
+        tr("12 à 15 ans", "12 to 15 years", "12 bis 15 Jahre", "de 12 a 15 años"),
+        urlFiche("somali", "somali", "somali", "somali"))
+
+    "burmese" -> FicheRace(
+        tr("Seul, il peut miauler, détruire ou se lécher excessivement. Il réclame bruyamment l'attention, et certains tètent ou avalent de la laine, des vêtements ou des élastiques.",
+            "Alone, he may meow, destroy things or over-groom. He noisily demands attention, and some suck on or swallow wool, clothes or hair ties.",
+            "Allein kann er miauen, zerstören oder sich übermäßig putzen. Er fordert lautstark Aufmerksamkeit, und manche nuckeln an Wolle, Kleidung oder Haargummis oder verschlucken sie.",
+            "Solo, puede maullar, destrozar o lamerse en exceso. Reclama atención ruidosamente, y algunos chupan o tragan lana, ropa o gomas del pelo."),
+        tr("Diabète, hypokaliémie (faiblesse musculaire), syndrome douloureux oro-facial, gangliosidose (rare).",
+            "Diabetes, hypokalemia (muscle weakness), orofacial pain syndrome, gangliosidosis (rare).",
+            "Diabetes, Hypokaliämie (Muskelschwäche), orofaziales Schmerzsyndrom, Gangliosidose (selten).",
+            "Diabetes, hipopotasemia (debilidad muscular), síndrome de dolor orofacial, gangliosidosis (rara)."),
+        tr("12 à 16 ans", "12 to 16 years", "12 bis 16 Jahre", "de 12 a 16 años"),
+        urlFiche("burmese", "burmese", "burma", "burmes"))
+
+    "cornish_rex" -> FicheRace(
+        tr("S'il s'ennuie, il ouvre les placards, fait tomber les objets et vole la nourriture. Très joueur, il peut mordre les mains et les pieds, et il vit mal la solitude.",
+            "If bored, he opens cupboards, knocks things over and steals food. Very playful, he may bite hands and feet, and he copes poorly with being alone.",
+            "Langweilt er sich, öffnet er Schränke, wirft Gegenstände herunter und stiehlt Futter. Sehr verspielt, kann er in Hände und Füße beißen, und er verträgt das Alleinsein schlecht.",
+            "Si se aburre, abre los armarios, tira objetos y roba comida. Muy juguetón, puede morder manos y pies, y lleva mal la soledad."),
+        tr("Cardiomyopathie hypertrophique, peau grasse et coups de soleil, luxation de la rotule, particularités de groupe sanguin.",
+            "Hypertrophic cardiomyopathy, oily skin and sunburn, luxating kneecap, blood group particularities.",
+            "Hypertrophe Kardiomyopathie, fettige Haut und Sonnenbrand, Patellaluxation, Besonderheiten der Blutgruppe.",
+            "Miocardiopatía hipertrófica, piel grasa y quemaduras solares, luxación de rótula, particularidades del grupo sanguíneo."),
+        tr("11 à 15 ans", "11 to 15 years", "11 bis 15 Jahre", "de 11 a 15 años"),
+        urlFiche("cornish-rex", "cornish-rex", "cornish-rex", "cornish-rex"))
+
+    "mau_egyptien" -> FicheRace(
+        tr("Il peut se cacher longtemps lors d'une visite, d'un déménagement ou d'une arrivée. Sans assez de dépense, il court partout la nuit, et manipulé contre son gré, il peut griffer ou mordre.",
+            "He may hide for a long time during a visit, a move or a new arrival. Without enough exercise he races around at night, and handled against his will he may scratch or bite.",
+            "Bei Besuch, Umzug oder Neuzugang kann er sich lange verstecken. Ohne genug Auslastung rast er nachts herum, und gegen seinen Willen angefasst, kann er kratzen oder beißen.",
+            "Puede esconderse mucho tiempo durante una visita, una mudanza o una llegada. Sin suficiente desgaste corre por todas partes de noche, y si se le manipula contra su voluntad puede arañar o morder."),
+        tr("Cardiomyopathie hypertrophique, déficit en pyruvate kinase, calculs urinaires.",
+            "Hypertrophic cardiomyopathy, pyruvate kinase deficiency, urinary stones.",
+            "Hypertrophe Kardiomyopathie, Pyruvatkinase-Mangel, Harnsteine.",
+            "Miocardiopatía hipertrófica, déficit de piruvato quinasa, cálculos urinarios."),
+        tr("12 à 15 ans", "12 to 15 years", "12 bis 15 Jahre", "de 12 a 15 años"),
+        urlFiche("mau-egyptien", "egyptian-mau", "aegyptische-mau", "mau-egipcio"))
+
+    "turc_van" -> FicheRace(
+        tr("Il n'aime pas être porté ni retenu, et peut griffer ou mordre si on insiste. S'il s'ennuie, il grimpe partout et joue dans les gamelles d'eau, et il partage mal son territoire avec d'autres chats.",
+            "He doesn't like being carried or held, and may scratch or bite if you insist. If bored, he climbs everywhere and plays in water bowls, and he finds it hard to share his territory with other cats.",
+            "Er mag nicht getragen oder festgehalten werden und kann kratzen oder beißen, wenn man darauf besteht. Langweilt er sich, klettert er überall hinauf und spielt in den Wassernäpfen, und er teilt sein Revier nur ungern mit anderen Katzen.",
+            "No le gusta que lo lleven en brazos ni que lo sujeten, y puede arañar o morder si se insiste. Si se aburre, trepa por todas partes y juega en los cuencos de agua, y le cuesta compartir su territorio con otros gatos."),
+        tr("Cardiomyopathie hypertrophique, surdité possible chez les chats aux yeux bleus, tendance à grossir.",
+            "Hypertrophic cardiomyopathy, possible deafness in blue-eyed cats, tendency to put on weight.",
+            "Hypertrophe Kardiomyopathie, mögliche Taubheit bei blauäugigen Katzen, Neigung zum Zunehmen.",
+            "Miocardiopatía hipertrófica, posible sordera en los gatos de ojos azules, tendencia a engordar."),
+        tr("12 à 17 ans", "12 to 17 years", "12 bis 17 Jahre", "de 12 a 17 años"),
+        urlFiche("turc-de-van", "turkish-van", "tuerkisch-van", "van-turco"))
+
+    "british_longhair" -> FicheRace(
+        tr("Très calme, il peut passer ses journées à dormir et à manger s'il n'est pas stimulé. Il n'aime pas être porté, et un changement (déménagement, nouvel animal) peut le pousser à se cacher ou à moins manger.",
+            "Very calm, he may spend his days sleeping and eating if not stimulated. He doesn't like being carried, and a change (moving house, a new animal) can make him hide or eat less.",
+            "Sehr ruhig, kann er seine Tage mit Schlafen und Fressen verbringen, wenn er nicht angeregt wird. Er mag nicht getragen werden, und eine Veränderung (Umzug, neues Tier) kann ihn dazu bringen, sich zu verstecken oder weniger zu fressen.",
+            "Muy tranquilo, puede pasarse el día durmiendo y comiendo si no se le estimula. No le gusta que lo lleven en brazos, y un cambio (mudanza, animal nuevo) puede hacer que se esconda o coma menos."),
+        tr("Cardiomyopathie hypertrophique, polykystose rénale, obésité, gingivite.",
+            "Hypertrophic cardiomyopathy, polycystic kidney disease, obesity, gingivitis.",
+            "Hypertrophe Kardiomyopathie, polyzystische Nierenerkrankung, Übergewicht, Zahnfleischentzündung.",
+            "Miocardiopatía hipertrófica, poliquistosis renal, obesidad, gingivitis."),
+        tr("12 à 17 ans", "12 to 17 years", "12 bis 17 Jahre", "de 12 a 17 años"),
+        urlFiche("british-longhair", "british-longhair", "britisch-langhaar", "british-longhair"))
+
+    "balinais" -> FicheRace(
+        tr("Il « parle » beaucoup et fort, et peut réclamer avec insistance, surtout la nuit. Seul, il peut miauler, détruire ou se lécher excessivement, et s'il s'ennuie, il explore et ouvre les placards.",
+            "He \"talks\" a lot and loudly, and may demand insistently, especially at night. Alone, he may meow, destroy things or over-groom, and if bored he explores and opens cupboards.",
+            "Er „spricht“ viel und laut und kann beharrlich fordern, vor allem nachts. Allein kann er miauen, zerstören oder sich übermäßig putzen, und langweilt er sich, erkundet er alles und öffnet Schränke.",
+            "«Habla» mucho y alto, y puede reclamar con insistencia, sobre todo de noche. Solo, puede maullar, destrozar o lamerse en exceso, y si se aburre lo explora todo y abre los armarios."),
+        tr("Atrophie progressive de la rétine, léger strabisme sans gravité, amylose hépatique, asthme, tartre et gingivite.",
+            "Progressive retinal atrophy, harmless slight squint, hepatic amyloidosis, asthma, tartar and gingivitis.",
+            "Progressive Retinaatrophie, harmloses leichtes Schielen, Leberamyloidose, Asthma, Zahnstein und Zahnfleischentzündung.",
+            "Atrofia progresiva de retina, ligero estrabismo sin gravedad, amiloidosis hepática, asma, sarro y gingivitis."),
+        tr("12 à 18 ans", "12 to 18 years", "12 bis 18 Jahre", "de 12 a 18 años"),
+        urlFiche("balinais", "balinese", "balinese", "balines"))
+
     else -> null
 }
