@@ -1263,6 +1263,26 @@ fun RaceCard(raceCategorie: String?, racePrecise: String?, bare: Boolean = false
             Spacer(modifier = Modifier.height(14.dp))
             EncartDoux { Text(categorie!!.nuanceAnalyse, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center) }
         }
+        val fiche = categorie?.let { ficheRace(it.id) }
+        if (fiche != null) {
+            val uriHandler = LocalUriHandler.current
+            Spacer(modifier = Modifier.height(14.dp))
+            EncartDoux {
+                Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(titreFicheComportement(), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = marronTexte(), textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(fiche.comportement, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(titreFicheSante(), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = marronTexte(), textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(fiche.sante, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(titreFicheEsperance() + tr(" : ", ": ", ": ", ": ") + fiche.esperanceVie, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    SecondaryPremiumButton(text = boutonFicheComplete(), onClick = { uriHandler.openUri(fiche.url) })
+                }
+            }
+        }
     }
     if (bare) Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { corps() }
     else PremiumCard(centered = true) { EditorialKicker(stringResource(R.string.kicker_profil_race), centered = true); Spacer(modifier = Modifier.height(10.dp)); corps() }

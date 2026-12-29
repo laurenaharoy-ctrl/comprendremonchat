@@ -152,6 +152,42 @@ val categoriesRacesChatFr = listOf(
     CategorieRace("sacre_birmanie", "Sacré de Birmanie",
         listOf("Doux et équilibré", "Attachement modéré", "Bonne cohabitation"),
         "Généralement équilibré, mais sensible aux tensions dans le foyer."),
+    CategorieRace("sphynx", "Sphynx",
+        listOf("Fort besoin de contact", "Supporte mal la solitude", "Recherche d'attention"),
+        ""),
+    CategorieRace("oriental", "Oriental",
+        listOf("Très bavard", "Attachement intense", "Sensible au stress"),
+        ""),
+    CategorieRace("thai", "Thaï",
+        listOf("Très bavard", "Attachement fort", "Supporte mal la solitude"),
+        ""),
+    CategorieRace("norvegien", "Chat des forêts norvégiennes",
+        listOf("Grand besoin de hauteur", "Besoin de stimulation", "Sensible au territoire"),
+        ""),
+    CategorieRace("chartreux", "Chartreux",
+        listOf("Calme et posé", "Attaché à une personne", "Bon chasseur"),
+        ""),
+    CategorieRace("savannah", "Savannah",
+        listOf("Énergie très élevée", "Fort instinct de chasse", "Besoin de stimulation intense"),
+        ""),
+    CategorieRace("siberien", "Sibérien",
+        listOf("Joueur et actif", "Instinct de chasse", "Besoin de stimulation"),
+        ""),
+    CategorieRace("scottish_fold", "Scottish Fold",
+        listOf("Douleurs articulaires fréquentes", "Sensible au toucher", "Très attaché"),
+        ""),
+    CategorieRace("exotic", "Exotic Shorthair",
+        listOf("Calme et peu actif", "Sensible aux changements", "Attachement fort"),
+        ""),
+    CategorieRace("bleu_russe", "Bleu russe",
+        listOf("Réservé avec les inconnus", "Sensible aux changements", "Attachement fort"),
+        ""),
+    CategorieRace("angora_turc", "Angora turc",
+        listOf("Très actif", "Aime tout contrôler", "Attachement fort"),
+        ""),
+    CategorieRace("devon_rex", "Devon Rex",
+        listOf("Très joueur", "Gourmand", "Supporte mal la solitude"),
+        ""),
     CategorieRace("autre", "Autre race / inconnu",
         listOf("Profil individuel à observer"),
         "L'histoire individuelle et la socialisation précoce sont les facteurs les plus déterminants.")
@@ -185,6 +221,42 @@ val categoriesRacesChatEn = listOf(
     CategorieRace("sacre_birmanie", "Birman",
         listOf("Gentle and balanced", "Moderate attachment", "Good cohabitation"),
         "Generally balanced, but sensitive to tensions in the household."),
+    CategorieRace("sphynx", "Sphynx",
+        listOf("Strong need for contact", "Copes poorly with being alone", "Seeks attention"),
+        ""),
+    CategorieRace("oriental", "Oriental Shorthair",
+        listOf("Very talkative", "Intense attachment", "Sensitive to stress"),
+        ""),
+    CategorieRace("thai", "Thai",
+        listOf("Very talkative", "Strong attachment", "Copes poorly with being alone"),
+        ""),
+    CategorieRace("norvegien", "Norwegian Forest Cat",
+        listOf("Strong need for height", "Needs stimulation", "Territorially sensitive"),
+        ""),
+    CategorieRace("chartreux", "Chartreux",
+        listOf("Calm and composed", "Attached to one person", "Good hunter"),
+        ""),
+    CategorieRace("savannah", "Savannah",
+        listOf("Very high energy", "Strong hunting instinct", "Intense need for stimulation"),
+        ""),
+    CategorieRace("siberien", "Siberian",
+        listOf("Playful and active", "Hunting instinct", "Needs stimulation"),
+        ""),
+    CategorieRace("scottish_fold", "Scottish Fold",
+        listOf("Frequent joint pain", "Sensitive to touch", "Very attached"),
+        ""),
+    CategorieRace("exotic", "Exotic Shorthair",
+        listOf("Calm and not very active", "Sensitive to change", "Strong attachment"),
+        ""),
+    CategorieRace("bleu_russe", "Russian Blue",
+        listOf("Reserved with strangers", "Sensitive to change", "Strong attachment"),
+        ""),
+    CategorieRace("angora_turc", "Turkish Angora",
+        listOf("Very active", "Likes to control everything", "Strong attachment"),
+        ""),
+    CategorieRace("devon_rex", "Devon Rex",
+        listOf("Very playful", "Greedy", "Copes poorly with being alone"),
+        ""),
     CategorieRace("autre", "Other breed / unknown",
         listOf("Individual profile — worth observing closely"),
         "Individual history and early socialization are the most important factors.")
@@ -218,6 +290,42 @@ val categoriesRacesChatDe = listOf(
     CategorieRace("sacre_birmanie", "Heilige Birma",
         listOf("Sanft und ausgeglichen", "Mäßige Bindung", "Gutes Zusammenleben"),
         "Meist ausgeglichen, aber empfindlich gegenüber Spannungen im Haushalt."),
+    CategorieRace("sphynx", "Sphynx",
+        listOf("Starkes Bedürfnis nach Kontakt", "Verträgt das Alleinsein schlecht", "Sucht Aufmerksamkeit"),
+        ""),
+    CategorieRace("oriental", "Orientalisch Kurzhaar",
+        listOf("Sehr gesprächig", "Intensive Bindung", "Stressempfindlich"),
+        ""),
+    CategorieRace("thai", "Thai",
+        listOf("Sehr gesprächig", "Starke Bindung", "Verträgt das Alleinsein schlecht"),
+        ""),
+    CategorieRace("norvegien", "Norwegische Waldkatze",
+        listOf("Großes Bedürfnis nach Höhe", "Braucht Beschäftigung", "Revierempfindlich"),
+        ""),
+    CategorieRace("chartreux", "Kartäuser",
+        listOf("Ruhig und gelassen", "An eine Person gebunden", "Guter Jäger"),
+        ""),
+    CategorieRace("savannah", "Savannah",
+        listOf("Sehr hohe Energie", "Starker Jagdtrieb", "Intensives Bedürfnis nach Beschäftigung"),
+        ""),
+    CategorieRace("siberien", "Sibirische Katze",
+        listOf("Verspielt und aktiv", "Jagdtrieb", "Braucht Beschäftigung"),
+        ""),
+    CategorieRace("scottish_fold", "Scottish Fold",
+        listOf("Häufige Gelenkschmerzen", "Berührungsempfindlich", "Sehr anhänglich"),
+        ""),
+    CategorieRace("exotic", "Exotic Shorthair",
+        listOf("Ruhig und wenig aktiv", "Empfindlich gegenüber Veränderungen", "Starke Bindung"),
+        ""),
+    CategorieRace("bleu_russe", "Russisch Blau",
+        listOf("Zurückhaltend gegenüber Fremden", "Empfindlich gegenüber Veränderungen", "Starke Bindung"),
+        ""),
+    CategorieRace("angora_turc", "Türkisch Angora",
+        listOf("Sehr aktiv", "Will alles kontrollieren", "Starke Bindung"),
+        ""),
+    CategorieRace("devon_rex", "Devon Rex",
+        listOf("Sehr verspielt", "Verfressen", "Verträgt das Alleinsein schlecht"),
+        ""),
     CategorieRace("autre", "Andere Rasse / unbekannt",
         listOf("Individuelles Profil – genau beobachten"),
         "Die individuelle Geschichte und die frühe Sozialisierung sind die entscheidendsten Faktoren.")
@@ -251,6 +359,42 @@ val categoriesRacesChatEs = listOf(
     CategorieRace("sacre_birmanie", "Sagrado de Birmania",
         listOf("Dulce y equilibrado", "Apego moderado", "Buena convivencia"),
         "En general equilibrado, pero sensible a las tensiones en el hogar."),
+    CategorieRace("sphynx", "Sphynx",
+        listOf("Gran necesidad de contacto", "Lleva mal la soledad", "Busca atención"),
+        ""),
+    CategorieRace("oriental", "Oriental",
+        listOf("Muy hablador", "Apego intenso", "Sensible al estrés"),
+        ""),
+    CategorieRace("thai", "Thai",
+        listOf("Muy hablador", "Apego fuerte", "Lleva mal la soledad"),
+        ""),
+    CategorieRace("norvegien", "Bosque de Noruega",
+        listOf("Gran necesidad de altura", "Necesita estimulación", "Sensible al territorio"),
+        ""),
+    CategorieRace("chartreux", "Cartujo",
+        listOf("Tranquilo y sereno", "Apegado a una persona", "Buen cazador"),
+        ""),
+    CategorieRace("savannah", "Savannah",
+        listOf("Energía muy alta", "Fuerte instinto de caza", "Necesidad intensa de estimulación"),
+        ""),
+    CategorieRace("siberien", "Siberiano",
+        listOf("Juguetón y activo", "Instinto de caza", "Necesita estimulación"),
+        ""),
+    CategorieRace("scottish_fold", "Scottish fold",
+        listOf("Dolores articulares frecuentes", "Sensible al contacto", "Muy apegado"),
+        ""),
+    CategorieRace("exotic", "Exótico de pelo corto",
+        listOf("Tranquilo y poco activo", "Sensible a los cambios", "Apego fuerte"),
+        ""),
+    CategorieRace("bleu_russe", "Azul ruso",
+        listOf("Reservado con los desconocidos", "Sensible a los cambios", "Apego fuerte"),
+        ""),
+    CategorieRace("angora_turc", "Angora turco",
+        listOf("Muy activo", "Le gusta controlarlo todo", "Apego fuerte"),
+        ""),
+    CategorieRace("devon_rex", "Devon rex",
+        listOf("Muy juguetón", "Glotón", "Lleva mal la soledad"),
+        ""),
     CategorieRace("autre", "Otra raza / desconocida",
         listOf("Perfil individual que conviene observar"),
         "La historia personal y la socialización temprana son los factores más determinantes.")
@@ -584,7 +728,7 @@ object QuestionnaireEngine {
                         if (reponsesChoix["acces_exterieur"] == 2) append("Without access to the outdoors, the cat misses out on much of the natural stimulation that channels these instincts. ")
                         if (reponsesChoix["vie_interieur"] == 2 || reponsesChoix["vie_interieur"] == 3) append("A poorly enriched indoor environment worsens this lack of outlet for its natural instincts. ")
                         val raceCat = reponsesChoix["race_categorie"]
-                        if (raceCat == 5 || raceCat == 7) append("Some breeds like the Bengal or Abyssinian have been selected for a very high energy level, which accentuates this need for stimulation. ")
+                        if (raceCat != null && categoriesRaces.getOrNull(raceCat)?.id in setOf("bengal", "abyssin")) append("Some breeds like the Bengal or Abyssinian have been selected for a very high energy level, which accentuates this need for stimulation. ")
                         append("This is not a character problem but a fundamental need seeking expression, sometimes in undesirable ways for lack of an appropriate alternative.")
                     }
                     Axe.COHABITATION -> buildString {
@@ -629,7 +773,7 @@ object QuestionnaireEngine {
                         if (reponsesChoix["acces_exterieur"] == 2) append("Ohne Zugang nach draußen fehlen der Katze viele natürliche Reize, die diese Instinkte in geordnete Bahnen lenken. ")
                         if (reponsesChoix["vie_interieur"] == 2 || reponsesChoix["vie_interieur"] == 3) append("Eine wenig abwechslungsreich gestaltete Wohnung verstärkt diesen Mangel an Ventilen für ihre natürlichen Instinkte. ")
                         val raceCat = reponsesChoix["race_categorie"]
-                        if (raceCat == 5 || raceCat == 7) append("Manche Rassen wie Bengalkatze oder Abessinierkatze wurden auf ein sehr hohes Energieniveau gezüchtet, was dieses Bedürfnis nach Beschäftigung noch verstärkt. ")
+                        if (raceCat != null && categoriesRaces.getOrNull(raceCat)?.id in setOf("bengal", "abyssin")) append("Manche Rassen wie Bengalkatze oder Abessinierkatze wurden auf ein sehr hohes Energieniveau gezüchtet, was dieses Bedürfnis nach Beschäftigung noch verstärkt. ")
                         append("Das ist kein Charakterproblem, sondern ein Grundbedürfnis, das sich ausdrücken will – mangels passender Alternative manchmal auf unerwünschte Weise.")
                     }
                     Axe.COHABITATION -> buildString {
@@ -674,7 +818,7 @@ object QuestionnaireEngine {
                         if (reponsesChoix["acces_exterieur"] == 2) append("Sin acceso al exterior, el gato se pierde muchos de los estímulos naturales que canalizan estos instintos. ")
                         if (reponsesChoix["vie_interieur"] == 2 || reponsesChoix["vie_interieur"] == 3) append("Un entorno interior poco enriquecido agrava esta falta de salida para sus instintos naturales. ")
                         val raceCat = reponsesChoix["race_categorie"]
-                        if (raceCat == 5 || raceCat == 7) append("Algunas razas, como el bengalí o el abisinio, fueron seleccionadas por un nivel de energía muy alto, lo que acentúa esta necesidad de estimulación. ")
+                        if (raceCat != null && categoriesRaces.getOrNull(raceCat)?.id in setOf("bengal", "abyssin")) append("Algunas razas, como el bengalí o el abisinio, fueron seleccionadas por un nivel de energía muy alto, lo que acentúa esta necesidad de estimulación. ")
                         append("No es un problema de carácter, sino una necesidad fundamental que busca expresarse, a veces de forma no deseada por falta de una alternativa adecuada.")
                     }
                     Axe.COHABITATION -> buildString {
@@ -719,7 +863,7 @@ object QuestionnaireEngine {
                         if (reponsesChoix["acces_exterieur"] == 2) append("L'absence d'accès à l'extérieur prive le chat de nombreuses stimulations naturelles qui canalisent ces instincts. ")
                         if (reponsesChoix["vie_interieur"] == 2 || reponsesChoix["vie_interieur"] == 3) append("Un environnement intérieur peu enrichi aggrave ce manque de débouché pour ses instincts naturels. ")
                         val raceCat = reponsesChoix["race_categorie"]
-                        if (raceCat == 5 || raceCat == 7) append("Certaines races comme le Bengal ou l'Abyssin ont été sélectionnées pour un niveau d'énergie très élevé, ce qui accentue ce besoin de stimulation. ")
+                        if (raceCat != null && categoriesRaces.getOrNull(raceCat)?.id in setOf("bengal", "abyssin")) append("Certaines races comme le Bengal ou l'Abyssin ont été sélectionnées pour un niveau d'énergie très élevé, ce qui accentue ce besoin de stimulation. ")
                         append("Ce n'est pas un problème de caractère mais un besoin fondamental qui cherche à s'exprimer, parfois de façon indésirable faute d'alternative adaptée.")
                     }
                     Axe.COHABITATION -> buildString {
@@ -813,15 +957,7 @@ fun questionsApplication(): List<Question> {
 
         QuestionChoix("race_categorie",
             tr("À quelle famille de races appartient votre chat ?", "Which breed group does your cat belong to?", "Zu welcher Rassegruppe gehört Ihre Katze?", "¿A qué grupo de razas pertenece tu gato?"),
-            trList(
-                listOf("Européen / Gouttière", "Maine Coon", "Persan", "Siamois", "Ragdoll",
-                    "Bengal", "British Shorthair", "Abyssin", "Sacré de Birmanie", "Autre race / inconnu"),
-                listOf("European / Mixed breed", "Maine Coon", "Persian", "Siamese", "Ragdoll",
-                    "Bengal", "British Shorthair", "Abyssinian", "Birman", "Other breed / unknown"),
-                listOf("Hauskatze (Europäisch Kurzhaar)", "Maine Coon", "Perserkatze", "Siamkatze", "Ragdoll",
-                    "Bengalkatze", "Britisch Kurzhaar", "Abessinierkatze", "Heilige Birma", "Andere Rasse / unbekannt")
-            ,
-                listOf("Europeo / común", "Maine coon", "Persa", "Siamés", "Ragdoll", "Bengalí", "British shorthair", "Abisinio", "Sagrado de Birmania", "Otra raza / desconocida"))),
+            categoriesRaces.map { it.nom }),
 
         QuestionChoix("age",
             tr("Quel âge a votre chat ?", "How old is your cat?", "Wie alt ist Ihre Katze?", "¿Qué edad tiene tu gato?"),
