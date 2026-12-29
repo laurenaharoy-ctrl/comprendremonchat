@@ -314,6 +314,20 @@ object PdfExporter {
             val texteHabitude = t("Ce marquage semble avoir débuté pendant les chaleurs, avant la stérilisation, et s'est transformé depuis en habitude acquise. La cause hormonale a disparu, mais le geste reste ancré — ce type de marquage devenu habituel est souvent plus long à corriger qu'un marquage lié au stress.", "This marking seems to have started during heat periods, before spaying, and has since turned into a learned habit. The hormonal cause is gone, but the behavior remains ingrained — this kind of habitual marking often takes longer to correct than stress-related marking.", "Dieses Markieren scheint während der Rolligkeit vor der Kastration begonnen zu haben und hat sich seitdem zu einer erlernten Gewohnheit entwickelt. Die hormonelle Ursache ist verschwunden, doch das Verhalten bleibt bestehen – eine solche zur Gewohnheit gewordene Markierung lässt sich oft langsamer korrigieren als eine stressbedingte.", "Este marcaje parece haber empezado durante el celo, antes de la esterilización, y desde entonces se ha convertido en un hábito adquirido. La causa hormonal ha desaparecido, pero el gesto sigue arraigado: este tipo de marcaje convertido en hábito suele tardar más en corregirse que un marcaje relacionado con el estrés.")
             pager.card(texteHabitude, COLOR_WARM_BG_ALT, COLOR_PRIMARY_SOFT, makePaint(10.5f, COLOR_PRIMARY_SOFT, bold = true))
         }
+
+        // Encadré de la race (même contenu que dans l'appli)
+        val fiche = categoriesRaces.firstOrNull { it.nom == analyse.raceCategorie }?.let { ficheRace(it.id) }
+        val nomRace = analyse.racePrecise?.takeIf { it.isNotBlank() } ?: analyse.raceCategorie
+        if (fiche != null && !nomRace.isNullOrBlank()) {
+            val texteRace = makePaint(11f, COLOR_INK)
+            val adresse = fiche.url.removePrefix("https://").removePrefix("www.").trimEnd('/')
+            val bloc = titreFicheComportement() + "\n" + fiche.comportement + "\n\n" +
+                titreFicheSante() + "\n" + fiche.sante + "\n\n" +
+                titreFicheEsperance() + tr(" : ", ": ", ": ", ": ") + fiche.esperanceVie + "\n\n" +
+                tr("Fiche complète : ", "Full breed guide: ", "Ganzes Rasseporträt: ", "Ficha completa: ") + adresse
+            pager.sectionTitle(tr("Sa race : ", "Breed: ", "Rasse: ", "Su raza: ") + nomRace, keepWith = minOf(cardHeight(bloc, texteRace), 300f))
+            pager.card(bloc, COLOR_WHITE, COLOR_ACCENT, texteRace)
+        }
     }
 
     // ════════════════════════════════════════════════════════════
